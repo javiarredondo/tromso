@@ -146,7 +146,11 @@ textarea{min-height:70px;resize:vertical}
 .pimg{margin:-16px -18px 6px;height:150px;border-radius:18px 18px 0 0;overflow:hidden;background:var(--card2);position:relative}
 .pimg img{width:100%;height:100%;object-fit:cover;display:block}
 .pimg svg{width:100%;height:100%;display:block}
-.pimg .cr{position:absolute;right:6px;bottom:4px;font-size:10.5px;color:#fff;text-shadow:0 1px 3px #000;opacity:.85}
+.pimg{height:170px}
+.cr{position:absolute;right:8px;bottom:5px;font-size:10.5px;color:#fff!important;text-shadow:0 1px 3px #000;opacity:.85;text-decoration:none}
+.banner{position:relative;height:190px;border-radius:18px;overflow:hidden;margin:0 0 16px;background:var(--card2)}
+.banner img{width:100%;height:100%;object-fit:cover;display:block}
+.lpop img{width:220px;height:130px;object-fit:cover;border-radius:8px;display:block;margin-bottom:6px}
 .tipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .tipc ul{margin:6px 0 0;padding-left:18px}.tipc li{margin:6px 0;font-size:15px}
 .tipc .ico{font-size:26px;line-height:1}
@@ -679,7 +683,7 @@ function renderAuroras(){
  const el = document.getElementById('tab-auroras'), A = aux.aurora;
  const nights = DAYS.slice(0, 3).map(nightForecast);
  const daysTo = Math.ceil((new Date(DAYS[0] + 'T00:00:00+01:00') - Date.now())/86400e3);
- let html = '<h2>Auroras</h2><p class="lede">La probabilidad la calcula la app con dos datos: la actividad del sol (índice Kp de NOAA) y las nubes de cada zona (Open-Meteo). En Tromsø, con Kp 2 o 3 ya se ven bien: lo que más importa es que el cielo esté despejado, y por eso los tours manejan hasta donde no hay nubes.</p>';
+ let html = photoTag('aurora', 'Aurora boreal sobre Ringvassøya, Tromsø', 'banner') + '<h2>Auroras</h2><p class="lede">La probabilidad la calcula la app con dos datos: la actividad del sol (índice Kp de NOAA) y las nubes de cada zona (Open-Meteo). En Tromsø, con Kp 2 o 3 ya se ven bien: lo que más importa es que el cielo esté despejado, y por eso los tours manejan hasta donde no hay nubes.</p>';
  if(daysTo > 27) html += '<div class="warnbox">Faltan ' + daysTo + ' días: todavía es muy pronto. El pronóstico de actividad sale ~27 días antes (desde el 8/01) y el de nubes, ~16 días antes (desde el 19/01). Mientras, la buena noticia es la luna: <b>el 6/02 hay luna nueva</b>, así que las tres noches van a estar bien oscuras.</div>';
  // Ahora
  const ov = A && A.ovation && A.ovation.prob != null ? A.ovation : null;
@@ -713,7 +717,7 @@ function kpChart(rows){
 
 function renderPlan(){
  const el = document.getElementById('tab-plan');
- let html = '<h2>Plan día por día</h2><p class="lede">Las salidas de auroras ya están reservadas. El resto es una propuesta: cualquiera puede editar el texto de cada día y comentar abajo.</p>';
+ let html = photoTag('city', 'Centro de Tromsø', 'banner') + '<h2>Plan día por día</h2><p class="lede">Las salidas de auroras ya están reservadas. El resto es una propuesta: cualquiera puede editar el texto de cada día y comentar abajo.</p>';
  DAYS.forEach(k => {
   const dn = dayName(k), s = sunTimes(k, -0.833), n = sunTimes(k, -12);
   const evs = EVENTS.filter(e => dKey(e.t) === k && e.kind !== 'aviso' || (dKey(e.t) === k && e.kind === 'aviso' && k === DAYS[3]));
@@ -765,7 +769,7 @@ function initMap(focusId){
    PLACES.forEach(p => {
     const c = css.getPropertyValue(CATS[p.c].c.slice(4, -1)).trim() || '#5ef2a8';
     markers[p.id] = L.circleMarker([p.la, p.lo], {radius:p.c === 'res' ? 10 : 8, color:'#fff', weight:2, fillColor:c, fillOpacity:1}).addTo(map)
-     .bindPopup('<b>' + esc(p.n) + '</b><br>' + esc(p.d) + '<br><a href="' + mapQ(p.la, p.lo) + '" target="_blank" rel="noopener">Cómo llegar</a>');
+     .bindPopup('<div class="lpop">' + (PHOTOS[p.id] ? '<img src="/img/' + p.id + '.jpg" alt="">' : '') + '<b>' + esc(p.n) + '</b><br>' + esc(p.d) + '<br><a href="' + mapQ(p.la, p.lo) + '" target="_blank" rel="noopener">Cómo llegar</a></div>');
    });
   }
   setTimeout(() => { map.invalidateSize(); if(focusId && markers[focusId]){ const p = PLACES.find(x => x.id === focusId); map.setView([p.la, p.lo], p.c === 'exc' ? 10 : 15); markers[focusId].openPopup(); } }, 60);
@@ -812,7 +816,9 @@ function renderInfo(){
 }
 function infoBox(t, p){ return '<div class="card" style="margin:0"><h3>' + esc(t) + '</h3><p style="margin:0;font-size:15px">' + esc(p) + '</p></div>'; }
 
-/* Fotos de Wikipedia (se guardan para verlas sin internet) */
+// Fotos guardadas en /img (achicadas desde Wikimedia Commons). El enlace lleva a la página con autor y licencia.
+const PHOTOS = {"grand": "Vinterdag_i_Storgata_(6683979469).jpg", "kaigata": "Tromsø_harbour_2022-09-06_06.jpg", "tos": "Tromsø_airport,_Norway.jpg", "fjellheisen": "Fjellheisen,_Tromsø_2019.jpg", "cathedral": "Arctic_Cathedral_in_Tromsoe.jpg", "polaria": "Polaria_Tromsø.jpg", "perspektivet": "Nordnorsk_Kunstmuseum_Tromsø.jpg", "tromsomuseum": "Tromso_museum_2019_01.jpg", "samiday": "Reindeer_race,_Tromsø_Norway.jpg", "telegrafbukta": "Aurora_Borealis_Tromsø_Norway.jpg", "prestvannet": "Maake-Prestvannet.jpg", "dogs": "Trond_Hansen_(8436514576).jpg", "reindeer": "Reinbukken_på_frisk_grønt_beite._-_panoramio.jpg", "fjord": "Winter_fjord_and_mountain_pass_landscape_near_Tromsøvik_and_Brosmetinden_Kvaløya_Tromsø_by_Alshemal_Norway.jpg", "sommaroy": "Hillesøy_Sommarøy.jpg", "fish": "Atlantic_Cod,_Atlantischer_Kabeljau_(Gadus_morhua).jpg", "aurora": "Northern_Lights_-_Aurora_Borealis_Ringvassøya_Tromsø_Norway.jpg", "city": "Tromsø_sentrum_(5835702754).jpg", "snow": "Tromso-domkirke-winter.JPG"};
+/* Fotos de Wikipedia (respaldo; ya no se usa) */
 async function loadThumbs(){
  aux.thumbs = aux.thumbs || {};
  const todo = PLACES.filter(p => p.w && aux.thumbs[p.id] === undefined);
@@ -835,9 +841,12 @@ const ART = {
  exc:'<rect width="400" height="150" fill="#d9ecff"/><path d="M0 110 L90 50 L150 90 L230 30 L320 90 L400 60 V150 H0Z" fill="#8fb6e6"/><path d="M0 130 C120 115 260 125 400 118 V150 H0Z" fill="#fff"/>',
  food:'<rect width="400" height="150" fill="#3a2410"/><circle cx="200" cy="80" r="46" fill="#ffcf70" opacity=".85"/><circle cx="200" cy="80" r="30" fill="#f6e2b6"/>'
 };
+const credit = id => 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(PHOTOS[id].replace(/ /g, '_'));
+function photoTag(id, alt, cls){
+ return '<div class="' + (cls || 'pimg') + '"><img src="/img/' + id + '.jpg" alt="' + esc(alt) + '" loading="lazy"><a class="cr" href="' + credit(id) + '" target="_blank" rel="noopener">Foto: Wikimedia Commons</a></div>';
+}
 function placeImg(p){
- const src = aux.thumbs && aux.thumbs[p.id];
- if(src) return '<div class="pimg"><img src="' + esc(src) + '" alt="' + esc(p.n) + '" loading="lazy" onerror="this.parentNode.innerHTML=\'\'"><span class="cr">Wikipedia</span></div>';
+ if(PHOTOS[p.id]) return photoTag(p.id, p.n);
  return '<div class="pimg"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + ART[p.c] + '</svg></div>';
 }
 
@@ -880,7 +889,7 @@ const TIPS = [
 ];
 function renderConsejos(){
  const el = document.getElementById('tab-consejos');
- el.innerHTML = '<h2>Consejos</h2><p class="lede">Lo que repiten guías locales, blogs y foros de viajeros, resumido para un viaje corto.</p><div class="tipgrid">'
+ el.innerHTML = photoTag('snow', 'Catedral de Tromsø nevada', 'banner') + '<h2>Consejos</h2><p class="lede">Lo que repiten guías locales, blogs y foros de viajeros, resumido para un viaje corto.</p><div class="tipgrid">'
   + TIPS.map(g => '<div class="card tipc" style="margin:0"><div class="ico" aria-hidden="true">' + g.ico + '</div><h3 style="margin-top:6px">' + esc(g.t) + '</h3><ul>' + g.items.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul></div>').join('')
   + '</div><p class="note" style="margin-top:12px">Fuentes: Visit Tromsø, visitnorway.com, Museo de Tromsø (programa de la Semana Sami), Fjellheisen, Life in Norway y foros de Fodor\'s, entre otros, consultados en diciembre de 2026.</p>'
   + commentsHtml('consejos');
@@ -961,7 +970,7 @@ document.getElementById('themeBtn').addEventListener('click', () => {
 /* ============================== ARRANQUE ============================== */
 async function refreshExternal(force){
  const mode = tripMode();
- const tasks = [loadWeather(), loadClouds(), loadAurora(), loadFx(), loadThumbs()];
+ const tasks = [loadWeather(), loadClouds(), loadAurora(), loadFx()];
  const near = FLIGHTS.some(f => Math.abs(new Date(f.dep) - Date.now()) < 36*3600e3);
  if(near || force) tasks.push(loadFlight());
  await Promise.all(tasks);

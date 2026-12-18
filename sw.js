@@ -4,8 +4,8 @@
 // - Para la pagina principal: usa internet si responde en 3 segundos; si no, muestra la copia guardada.
 //   Asi, cuando se sube una version nueva se ve enseguida con senal, y sin senal abre igual.
 
-const CACHE = 'tromso-cache-v1';
-const SHELL = ['/', '/index.html', '/apple-touch-icon.png'];
+const CACHE = 'tromso-cache-v2';
+const SHELL = ['/', '/index.html', '/apple-touch-icon.png'].concat(["/img/aurora.jpg", "/img/cathedral.jpg", "/img/city.jpg", "/img/dogs.jpg", "/img/fish.jpg", "/img/fjellheisen.jpg", "/img/fjord.jpg", "/img/grand.jpg", "/img/kaigata.jpg", "/img/perspektivet.jpg", "/img/polaria.jpg", "/img/prestvannet.jpg", "/img/reindeer.jpg", "/img/samiday.jpg", "/img/snow.jpg", "/img/sommaroy.jpg", "/img/telegrafbukta.jpg", "/img/tos.jpg", "/img/tromsomuseum.jpg"]);
 
 self.addEventListener('install', function(e){
   self.skipWaiting();
