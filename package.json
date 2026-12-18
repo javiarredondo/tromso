@@ -1,7 +1,9 @@
 {
   "name": "tromso-app",
   "version": "1.0.0",
+  "type": "module",
   "dependencies": {
-    "@upstash/redis": "^1.34.3"
+    "@upstash/redis": "^1.34.3",
+    "redis": "^4.7.0"
   }
 }
