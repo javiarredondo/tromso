@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){try{var t=localStorage.getItem("tos-theme")||"auto";var d=t==="dark"||(t==="auto"&&!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches));document.documentElement.setAttribute("data-theme",d?"dark":"light");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+<title>Tromsø · Febrero 2027</title>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tromsø 2027">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a1226">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"></noscript>
+<style>
+:root{
+  --bg:#0a1226;--bg2:#0f1a33;--card:#132042;--card2:#1a2a52;--ink:#e9f0fa;--mut:#9fb0cc;--line:#25365f;
+  --green:#5ef2a8;--teal:#37d3c3;--violet:#b98cff;--ice:#a9d6ff;--warm:#ffcf70;--red:#ff8a8a;
+  --btn:#5ef2a8;--btnink:#06251a;--shadow:0 6px 24px rgba(0,0,0,.25);
+}
+[data-theme=light]{
+  --bg:#eef3f9;--bg2:#e3ebf5;--card:#ffffff;--card2:#f3f7fc;--ink:#0e1a33;--mut:#4e5f7d;--line:#d3ddeb;
+  --green:#0e8f5a;--teal:#0b8479;--violet:#7240d4;--ice:#1f6fb8;--warm:#9a6400;--red:#b3261e;
+  --btn:#0e8f5a;--btnink:#fff;--shadow:0 4px 16px rgba(14,26,51,.08);
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Fraunces",Georgia,serif;font-weight:700;line-height:1.1;margin:0}
+h2{font-size:26px;margin-bottom:6px}h3{font-size:19px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+a{color:var(--ice)}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 96px}
+.lede{color:var(--mut);margin:4px 0 16px;max-width:70ch}
+.note{font-size:13px;color:var(--mut)}
+.empty{color:var(--mut);font-size:14.5px;margin:4px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:#060c1c;color:#eaf6ff}
+.hero svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;max-width:980px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 16px 22px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:#b9cbe6}
+.topbar .btns{display:flex;gap:6px;align-items:center}
+.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#eaf6ff;border-radius:999px;padding:6px 12px;font-size:13px;min-height:34px}
+.hero h1{font-size:clamp(38px,8vw,60px);margin-top:28px;color:#fff;letter-spacing:-.01em}
+.hero .sub{color:#c9d8ef;margin:6px 0 0;font-size:15.5px}
+.count{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.count div{background:rgba(6,14,32,.55);border:1px solid rgba(94,242,168,.25);border-radius:14px;padding:10px 12px;min-width:74px;text-align:center;backdrop-filter:blur(4px)}
+.count b{display:block;font-family:"IBM Plex Mono",monospace;font-size:30px;line-height:1.1;color:#5ef2a8;font-weight:500}
+.count span{font-size:12px;color:#b9cbe6}
+.count-label{margin-top:10px;font-size:14px;color:#c9d8ef}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;align-items:center}
+.who .lbl{font-size:13px;color:#b9cbe6;margin-right:4px}
+.pchip{border:1px solid rgba(255,255,255,.25);background:rgba(6,14,32,.5);color:#eaf6ff;border-radius:999px;padding:6px 13px;font-size:14px;min-height:36px}
+.pchip[aria-pressed=true]{background:#5ef2a8;border-color:#5ef2a8;color:#06251a;font-weight:700}
+
+/* Tabs */
+nav.tabs{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:2px;overflow-x:auto;padding:6px 10px;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;background:none;border:0;border-radius:999px;padding:9px 14px;font-weight:600;font-size:14.5px;color:var(--mut);min-height:40px}
+nav.tabs button[aria-selected=true]{background:var(--card2);color:var(--ink);box-shadow:inset 0 -2px 0 var(--green)}
+section.tab{display:none;padding-top:20px}section.tab.on{display:block}
+
+/* Cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h3{margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.big{font-family:"IBM Plex Mono",monospace;font-size:28px;line-height:1.1}
+.row{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .when{flex:none;width:66px;font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--mut);padding-top:2px}
+.row strong{display:block}
+.row .s{font-size:14px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:12px;font-weight:600;font-size:14.5px;text-decoration:none;background:var(--btn);color:var(--btnink);border:0}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{min-height:34px;padding:5px 11px;font-size:13.5px;border-radius:10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--card2);color:var(--mut);border:1px solid var(--line)}
+.pill.ok{color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,transparent)}
+.pill.warn{color:var(--warm);border-color:color-mix(in srgb,var(--warm) 40%,transparent)}
+.pill.bad{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+input[type=text],input[type=number],textarea,select{font:inherit;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+textarea{min-height:70px;resize:vertical}
+.warnbox{border-left:4px solid var(--warm);background:color-mix(in srgb,var(--warm) 10%,var(--card));padding:12px 14px;border-radius:0 12px 12px 0;font-size:15px;margin:0 0 14px}
+
+/* Flights */
+.flight{background:linear-gradient(135deg,#10224a,#0b1631);color:#eaf6ff;border-radius:20px;padding:18px;margin-bottom:14px;border:1px solid #23407a;box-shadow:var(--shadow)}
+.flight .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.flight .code{font-family:"IBM Plex Mono",monospace;font-size:15px;color:#5ef2a8}
+.flight .legs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:14px 0 10px}
+.flight .ap b{display:block;font-family:"Fraunces",serif;font-size:34px;line-height:1}
+.flight .ap span{font-size:13px;color:#b9cbe6}
+.flight .ap.r{text-align:right}
+.flight .time{font-family:"IBM Plex Mono",monospace;font-size:24px;color:#fff}
+.flight .mid{text-align:center;font-size:12.5px;color:#b9cbe6}
+.flight .mid svg{display:block;margin:0 auto 2px}
+.flight dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:12px 0 0}
+.flight dl div{background:rgba(255,255,255,.06);border-radius:12px;padding:8px 10px}
+.flight dt{font-size:12px;color:#b9cbe6}
+.flight dd{margin:0;font-family:"IBM Plex Mono",monospace;font-size:19px;color:#fff}
+.flight dd.live{color:#5ef2a8}
+.flight .btn.alt{color:#eaf6ff;border-color:#34508a}
+.flight input{background:rgba(255,255,255,.08);border-color:#34508a;color:#fff}
+
+/* Aurora */
+.nights{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.night{position:relative;overflow:hidden}
+.gauge{display:flex;align-items:center;gap:14px;margin:8px 0}
+.gauge svg{flex:none}
+.gauge .lvl{font-family:"Fraunces",serif;font-size:24px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:14.5px;margin:8px 0 0}
+.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:600}
+.spots{display:grid;gap:6px;margin-top:10px}
+.spot{display:grid;grid-template-columns:8.5em 1fr 3.2em;gap:8px;align-items:center;font-size:13.5px}
+.bar{height:9px;border-radius:9px;background:var(--line);overflow:hidden}.bar span{display:block;height:100%;border-radius:9px}
+.kpchart{width:100%;height:auto;display:block}
+.kpchart text{font:12.5px "IBM Plex Sans",sans-serif;fill:var(--mut)}
+
+/* Plan */
+.day{margin-bottom:18px}
+.day .dh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.day .dh h3{font-size:24px}
+.day .sunline{font-size:13.5px;color:var(--mut)}
+.ev{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.ev .t{font-family:"IBM Plex Mono",monospace;color:var(--green);font-size:15px}
+.ev.flt .t{color:var(--ice)}
+.ev.idea .t{color:var(--violet)}
+.ev .s{font-size:14px;color:var(--mut)}
+
+/* Places */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;min-height:38px;display:inline-flex;align-items:center;gap:7px}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--mut))}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.place{display:flex;flex-direction:column;gap:6px}
+.pimg{margin:-16px -18px 6px;height:150px;border-radius:18px 18px 0 0;overflow:hidden;background:var(--card2);position:relative}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.pimg svg{width:100%;height:100%;display:block}
+.pimg .cr{position:absolute;right:6px;bottom:4px;font-size:10.5px;color:#fff;text-shadow:0 1px 3px #000;opacity:.85}
+.tipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.tipc ul{margin:6px 0 0;padding-left:18px}.tipc li{margin:6px 0;font-size:15px}
+.tipc .ico{font-size:26px;line-height:1}
+.phr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2px 12px;padding:9px 0;border-top:1px solid var(--line)}
+.phr:first-of-type{border-top:0}
+.phr b{font-size:16px}.phr .pr{font-size:13px;color:var(--teal);font-family:"IBM Plex Mono",monospace}
+.phr .es{color:var(--mut);font-size:14.5px;grid-row:span 2;align-self:center}
+@media(max-width:520px){.phr{grid-template-columns:1fr}.phr .es{grid-row:auto}}
+.place .tag{font-size:12.5px;font-weight:700;color:var(--c)}
+.place p{margin:0;font-size:15px}
+.place .meta{font-size:13.5px;color:var(--mut)}
+.place .btns{margin-top:auto;padding-top:6px}
+.likes{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px;color:var(--mut)}
+.av{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-size:11px;font-weight:700;background:var(--card2);border:1px solid var(--line);color:var(--ink)}
+.av.me{background:var(--green);color:var(--btnink);border-color:var(--green)}
+.like{border:1px solid var(--line);background:transparent;border-radius:10px;padding:5px 11px;font-size:13.5px;font-weight:600;min-height:34px}
+.like[aria-pressed=true]{background:color-mix(in srgb,var(--green) 18%,transparent);border-color:var(--green);color:var(--green)}
+
+/* Comments */
+.cm{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.cm summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--mut);list-style:none}
+.cm summary::-webkit-details-marker{display:none}
+.cmi{font-size:14.5px;margin:8px 0}
+.cmi .by{font-weight:700}
+.cmi .ts{font-size:12px;color:var(--mut);margin-left:6px}
+.cmi .x{border:0;background:none;color:var(--mut);font-size:12px;margin-left:6px;padding:0 4px}
+.cmf{display:flex;gap:6px;margin-top:6px}
+.cmf input{flex:1}
+
+/* Map */
+#mapDiv{height:62vh;min-height:360px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card2)}
+.leaflet-popup-content{font:14px/1.45 "IBM Plex Sans",sans-serif}
+.leaflet-popup-content b{font-size:15px}
+
+/* Checklist */
+.ck{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.ck:first-of-type{border-top:0}
+.ck input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--green)}
+.ck label{flex:1;cursor:pointer}
+.ck .s{display:block;font-size:13.5px;color:var(--mut)}
+.ck .others{display:flex;gap:3px}
+.ck .others .av{width:22px;height:22px;font-size:10px}
+.ck.done label{color:var(--mut);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mut) 60%,transparent)}
+.progress{height:10px;background:var(--line);border-radius:10px;overflow:hidden;margin:6px 0 2px}
+.progress span{display:block;height:100%;background:var(--green)}
+
+/* Info */
+.suntable{width:100%;border-collapse:collapse;font-size:14.5px}
+.suntable th,.suntable td{text-align:left;padding:7px 6px;border-top:1px solid var(--line)}
+.suntable th{color:var(--mut);font-weight:600;font-size:13px}
+.suntable td.m{font-family:"IBM Plex Mono",monospace}
+.fx{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fx input{width:110px}
+
+footer{color:var(--mut);font-size:12.5px;text-align:center;padding:24px 16px 40px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:99;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@keyframes drift{0%{transform:translateX(0) scaleY(1)}50%{transform:translateX(-30px) scaleY(1.08)}100%{transform:translateX(0) scaleY(1)}}
+.aur{animation:drift 14s ease-in-out infinite;transform-origin:50% 0}
+.aur2{animation:drift 19s ease-in-out infinite reverse;transform-origin:50% 0}
+</style>
+</head>
+<body>
+<header class="hero">
+ <svg class="sky" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+   <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030714"/><stop offset=".7" stop-color="#0a1a3a"/><stop offset="1" stop-color="#12305a"/></linearGradient>
+   <linearGradient id="g-a1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b98cff" stop-opacity="0"/><stop offset=".35" stop-color="#5ef2a8" stop-opacity=".55"/><stop offset="1" stop-color="#37d3c3" stop-opacity="0"/></linearGradient>
+   <linearGradient id="g-a2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ef2a8" stop-opacity="0"/><stop offset=".5" stop-color="#5ef2a8" stop-opacity=".35"/><stop offset="1" stop-color="#5ef2a8" stop-opacity="0"/></linearGradient>
+   <filter id="blur"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <rect width="1200" height="520" fill="url(#g-sky)"/>
+  <g fill="#fff"><circle cx="80" cy="60" r="1.4" opacity=".8"/><circle cx="210" cy="120" r="1" opacity=".6"/><circle cx="330" cy="40" r="1.6" opacity=".9"/><circle cx="470" cy="90" r="1" opacity=".6"/><circle cx="610" cy="30" r="1.3" opacity=".8"/><circle cx="760" cy="80" r="1" opacity=".5"/><circle cx="880" cy="40" r="1.5" opacity=".9"/><circle cx="1010" cy="110" r="1.1" opacity=".7"/><circle cx="1130" cy="50" r="1.4" opacity=".8"/><circle cx="1180" cy="160" r="1" opacity=".5"/><circle cx="40" cy="190" r="1" opacity=".5"/><circle cx="540" cy="170" r="1" opacity=".4"/></g>
+  <g filter="url(#blur)">
+   <path class="aur" d="M-50 120 C 200 40, 380 210, 600 120 S 1000 60, 1260 150 L1260 330 C 1000 250, 820 330, 600 300 S 200 250,-50 320Z" fill="url(#g-a1)"/>
+   <path class="aur2" d="M-50 200 C 260 120, 520 260, 760 170 S 1100 160, 1260 220 L1260 360 C 1000 300, 700 380, 420 330 S 100 330,-50 360Z" fill="url(#g-a2)"/>
+  </g>
+  <path d="M0 400 L120 330 L190 360 L290 280 L360 320 L430 270 L520 340 L600 300 L690 350 L780 260 L860 310 L960 250 L1050 320 L1200 290 V520 H0Z" fill="#0c1e3c"/>
+  <path d="M290 280 L268 300 L285 296 L300 306 L316 292Z M430 270 L410 290 L428 286 L442 296 L455 284Z M780 260 L758 282 L776 278 L792 290 L806 276Z M960 250 L938 272 L956 268 L972 280 L986 266Z" fill="#cfe3ff" opacity=".85"/>
+  <path d="M0 440 C 200 420, 400 430, 600 425 S 1000 430, 1200 420 V520 H0Z" fill="#081329"/>
+  <g fill="#ffcf70" opacity=".9"><rect x="560" y="425" width="3" height="4"/><rect x="580" y="423" width="3" height="4"/><rect x="600" y="426" width="3" height="4"/><rect x="640" y="424" width="3" height="4"/><rect x="700" y="427" width="3" height="4"/><rect x="520" y="428" width="3" height="4"/></g>
+  <path d="M760 432 L800 380 L840 432Z" fill="#0e2346" stroke="#cfe3ff" stroke-opacity=".5"/>
+  <rect y="455" width="1200" height="65" fill="#050c1d"/>
+ </svg>
+ <div class="in">
+  <div class="topbar"><span id="syncStatus">…</span><span class="btns"><button class="ghost" id="themeBtn" aria-label="Cambiar tema">Tema</button><button class="ghost" id="syncBtn">Sincronizar</button></span></div>
+  <h1>Tromsø</h1>
+  <p class="sub">Jueves 4 al domingo 7 de febrero de 2027 · Múnich → Tromsø → Múnich</p>
+  <div id="countBox"></div>
+  <div class="who" id="whoRow"></div>
+ </div>
+</header>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Secciones"></nav>
+<main class="wrap" id="main"></main>
+<footer>Hecha en diciembre de 2026. Horarios, precios y pronósticos pueden cambiar: los marcados con (E) son estimaciones.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+'use strict';
+/* ============================== DATOS FIJOS ============================== */
+const TZ = 'Europe/Oslo';
+const TOS = {lat:69.6492, lon:18.9553};
+const PEOPLE = ['Javi','Fer','Pipa','Andrés','Flor'];
+const DAYS = ['2027-02-04','2027-02-05','2027-02-06','2027-02-07'];
+const DEPART = '2027-02-04T12:25:00+01:00';
+const TRIP_END = '2027-02-07T11:50:00+01:00';
+
+const FLIGHTS = [
+ {id:'DY1147', leg:'out', label:'Ida', date:'2027-02-04', from:'MUC', fromName:'Múnich, terminal 1', to:'TOS', toName:'Tromsø Langnes',
+  dep:'2027-02-04T12:25:00+01:00', arr:'2027-02-04T16:05:00+01:00', dur:'3 h 40', op:'Norwegian Air Shuttle'},
+ {id:'DY1146', leg:'ret', label:'Vuelta', date:'2027-02-07', from:'TOS', fromName:'Tromsø Langnes', to:'MUC', toName:'Múnich, terminal 1',
+  dep:'2027-02-07T08:15:00+01:00', arr:'2027-02-07T11:50:00+01:00', dur:'3 h 35', op:'Norwegian Air Sweden'}
+];
+
+// Eventos con hora (reservados). "who" = de quién es la reserva.
+const EVENTS = [
+ {t:'2027-02-03T12:25:00+01:00', title:'Abre el check-in online de Norwegian (E)', sub:'En la app o en norwegian.com, 24 h antes del vuelo.', kind:'aviso'},
+ {t:'2027-02-04T10:25:00+01:00', title:'Estar en el aeropuerto de Múnich', sub:'Terminal 1. Dos horas antes, como referencia.', kind:'aviso'},
+ {t:'2027-02-04T12:25:00+01:00', end:'2027-02-04T16:05:00+01:00', title:'Vuelo DY1147 Múnich → Tromsø', sub:'Norwegian. Llega a las 16:05.', kind:'vuelo', place:'tos'},
+ {t:'2027-02-04T19:00:00+01:00', end:'2027-02-05T01:00:00+01:00', title:'Auroras: Northern Lights Adventure (Hello Tromsø)', sub:'Encuentro en el Quality Grand Hotel, Storgata 44. Vuelta a la 1:00 aprox. Incluye fotos. Cancelación gratis hasta más de 1 día antes.', kind:'tour', place:'grand'},
+ {t:'2027-02-05T17:30:00+01:00', end:'2027-02-06T00:00:00+01:00', title:'Auroras: tour fotográfico en minibús (Tromsø Things to do)', sub:'Encuentro en Kaigata 4. Vuelta a las 0:00 aprox. Minibús 2, normalmente con Sara (lo confirman ese día por WhatsApp). No reembolsable.', kind:'tour', place:'kaigata'},
+ {t:'2027-02-07T06:15:00+01:00', title:'Salir hacia el aeropuerto (E)', sub:'Unos 15 min en taxi. El domingo temprano hay pocos buses: revisá el horario la noche anterior.', kind:'aviso'},
+ {t:'2027-02-07T08:15:00+01:00', end:'2027-02-07T11:50:00+01:00', title:'Vuelo DY1146 Tromsø → Múnich', sub:'Norwegian. Llega a las 11:50.', kind:'vuelo', place:'tos'}
+];
+
+const DEFAULT_DAY = {
+ '2027-02-04':'Llegada a las 16:05. Bus o taxi al centro, dejar las cosas y comer algo caliente. A las 19:00, primera salida de auroras.',
+ '2027-02-05':'Mañana para dormir. Con la poca luz del día (de 9 a 15), el teleférico Fjellheisen o la catedral del Ártico. A las 17:30, tour fotográfico.',
+ '2027-02-06':'Día libre y Día Nacional Sami: mercado de invierno sami en Stortorget y lanzamiento de lazo. Opciones: trineo de perros, renos o un paseo por los fiordos. A la noche, cena y, si el cielo está despejado, auroras desde la ciudad. Acostarse temprano.',
+ '2027-02-07':'Vuelo a las 08:15. Dejar todo armado la noche anterior. Si alguien del grupo se queda: el campeonato de carrera de renos es a las 13:00 en Grønnegata.'
+};
+
+const CATS = {
+ res:{n:'Reservado', c:'var(--green)'},
+ city:{n:'En la ciudad', c:'var(--ice)'},
+ aur:{n:'Auroras sin tour', c:'var(--teal)'},
+ exc:{n:'Excursiones', c:'var(--violet)'},
+ food:{n:'Comer y beber', c:'var(--warm)'}
+};
+const PLACES = [
+ {id:'grand', c:'res', n:'Quality Grand Hotel', la:69.64796, lo:18.95338, d:'Punto de encuentro del tour de auroras del jueves 4 a las 19:00 (Hello Tromsø).', meta:'Storgata 44', q:'Quality Hotel Grand Tromsø'},
+ {id:'kaigata', c:'res', n:'Kaigata 4', la:69.64763, lo:18.95928, d:'Punto de encuentro del tour fotográfico en minibús del viernes 5 a las 17:30 (Tromsø Things to do).', meta:'Junto al puerto', q:'Kaigata 4 Tromsø'},
+ {id:'tos', w:'Tromsø Airport', c:'res', n:'Aeropuerto de Tromsø', la:69.6833, lo:18.9189, d:'Langnes, a ~5 km del centro. Hay bus directo al centro (Flybussen), buses urbanos y taxis.', meta:'~15 min al centro', q:'Tromsø airport'},
+ {id:'fjellheisen', w:'Fjellheisen', c:'city', n:'Teleférico Fjellheisen', la:69.6366, lo:18.9988, d:'Sube a Storsteinen, a 421 m, con la mejor vista de la ciudad, el puente y los fiordos. Al atardecer (~14:45) o de noche, con suerte con auroras.', meta:'Abre de 9 a 24 h · ida y vuelta 495–645 NOK según la fuente: confirmalo en fjellheisen.no. La estación de abajo está en obras, pero el teleférico funciona.', q:'Fjellheisen Tromsø winter'},
+ {id:'cathedral', w:'Arctic Cathedral', c:'city', n:'Catedral del Ártico', la:69.6481, lo:18.9877, d:'La iglesia triangular blanca del otro lado del puente, símbolo de Tromsø. Por dentro, un vitral enorme. Algunas noches hay conciertos.', meta:'Entrada ~80 NOK (E) · se cruza el puente a pie en 20 min', q:'Arctic Cathedral Tromsø'},
+ {id:'polaria', w:'Polaria', c:'city', n:'Polaria', la:69.6427, lo:18.9483, d:'Acuario y centro del Ártico, con focas barbudas y una película panorámica sobre Svalbard. Bueno para la mañana o un día de mal tiempo.', meta:'~1 h 30', q:'Polaria Tromsø'},
+ {id:'polarmuseet', w:'Polar Museum (Tromsø)', c:'city', n:'Museo Polar', la:69.6527, lo:18.9634, d:'Historia de las expediciones al Ártico, de Amundsen y de los cazadores de Svalbard, en un depósito de madera de 1830.', meta:'~1 h', q:'Polarmuseet Tromsø'},
+ {id:'perspektivet', w:'Northern Norway Art Museum', c:'city', n:'Museo de Arte del Norte', la:69.6493, lo:18.9568, d:'Nordnorsk Kunstmuseum: arte del norte de Noruega y sami. Entrada libre (E).', meta:'En el centro', q:'Nordnorsk Kunstmuseum'},
+ {id:'tromsomuseum', w:'Tromsø Museum', c:'city', n:'Museo de Tromsø', la:69.6316, lo:18.9122, d:'El museo de la universidad: cultura sami y una sala sobre las auroras boreales.', meta:'Bus desde el centro', q:'Tromsø Museum Sami exhibition'},
+ {id:'pust', c:'city', n:'Sauna flotante Pust', la:69.6478, lo:18.9605, d:'Sauna en el puerto con vista al fiordo, y chapuzón en el agua helada para los valientes. Se reserva por turnos.', meta:'Reservar online', q:'Pust sauna Tromsø'},
+ {id:'samiday', w:'Sámi National Day', c:'city', n:'Semana Sami: mercado y lazo', la:69.6489, lo:18.9551, d:'La Semana Sami va del 31/01 al 7/02 de 2027. El sábado 6 (Día Nacional Sami) hay lanzamiento de lazo, y el 6 y el 7, mercado de invierno sami en Stortorget. El campeonato noruego de carrera de renos es el domingo 7 a las 13:00 en Grønnegata, después del vuelo de vuelta.', meta:'Programa: msm.no y visittromso.no', q:'Sami week Tromsø reindeer race Storgata'},
+ {id:'telegrafbukta', w:'Aurora', c:'aur', n:'Telegrafbukta', la:69.6330, lo:18.9200, d:'Playa al sur de la isla, de cara al fiordo y lejos de las luces más fuertes. Es el lugar clásico para ver auroras sin tour.', meta:'~30 min a pie o bus', q:'Telegrafbukta northern lights'},
+ {id:'prestvannet', w:'Tromsøya', c:'aur', n:'Lago Prestvannet', la:69.6590, lo:18.9330, d:'Lago congelado en lo alto de la isla, más oscuro que el centro. Llevá crampones: el camino se hiela.', meta:'~25 min a pie', q:'Prestvannet aurora'},
+ {id:'dogs', w:'Dog sled', c:'exc', n:'Trineo de perros', la:69.6006, lo:18.5839, d:'Medio día manejando tu propio trineo con huskies, en la isla de Kvaløya o en el valle de Lyngen. Muy pedido: reservá con tiempo.', meta:'Medio día · ~2000–2800 NOK (E) · recogida en el centro', q:'dog sledding Tromsø'},
+ {id:'reindeer', w:'Reindeer', c:'exc', n:'Renos y cultura sami', la:69.70, lo:19.35, d:'Alimentar renos, paseo en trineo de renos y comida en una lavvu (carpa sami) con relatos. Ideal para el 6 de febrero.', meta:'Medio día · ~1800–2500 NOK (E)', q:'reindeer sledding Sami Tromsø'},
+ {id:'fjord', w:'Tromsø', c:'exc', n:'Crucero por los fiordos', la:69.6470, lo:18.9600, d:'Barcos silenciosos (algunos eléctricos) salen del puerto para ver la costa nevada con la luz azul del mediodía polar.', meta:'2–4 h · ~1200–1800 NOK (E)', q:'Tromsø fjord cruise winter'},
+ {id:'sommaroy', w:'Sommarøy', c:'exc', n:'Kvaløya y Sommarøy', la:69.6340, lo:17.9980, d:'Ruta por montañas que caen al mar hasta un pueblo de pescadores con playas blancas. Con auto propio o en tour.', meta:'~1 h en auto', q:'Sommarøy winter'},
+ {id:'icedomes', c:'exc', n:'Ice Domes', la:69.0700, lo:19.5800, d:'Hotel de hielo en el valle de Tamok, con esculturas y un bar de hielo. Excursión de día completo.', meta:'Día completo · ~2000+ NOK (E)', q:'Ice Domes Tamok'},
+ {id:'mack', w:'Mack Brewery', c:'food', n:'Ølhallen (cervecería Mack)', la:69.6466, lo:18.9563, d:'El bar más antiguo de Tromsø, en la cervecería Mack, con más de 60 canillas. Buen lugar para juntarse con el grupo.', meta:'Storgata 4', q:'Ølhallen Mack Tromsø'},
+ {id:'raketten', c:'food', n:'Raketten', la:69.6489, lo:18.9560, d:'Un quiosco en la plaza que se presenta como el bar más chico del mundo: pancho de reno y chocolate caliente para el frío.', meta:'Stortorget', q:'Raketten bar Tromsø'},
+ {id:'fish', w:'Skrei', c:'food', n:'Pescado y bacalao', la:69.6490, lo:18.9590, d:'Bacalao fresco (skrei, de temporada en febrero), sopa de pescado y king crab. Mathallen y Fiskekompaniet tienen buena fama (E).', meta:'Caro: calculá 350–600 NOK por plato principal (E)', q:'skrei Tromsø restaurant'}
+];
+
+const CHECK = [
+ {g:'Antes de viajar', items:[
+  ['alojamiento','Confirmar el alojamiento con el grupo','Dónde dormimos del 4 al 7 y cómo se paga.'],
+  ['seguro','Seguro de viaje','Con cobertura médica; en Noruega la salud es cara sin la tarjeta europea.'],
+  ['ehic','Tarjeta sanitaria europea (EHIC)','Noruega la acepta.'],
+  ['tours-ropa','Preguntar a los tours si prestan traje térmico y botas','Muchos los incluyen.'],
+  ['checkin','Check-in online de ida (desde el 3/02, 12:25)','App de Norwegian.'],
+  ['checkin2','Check-in online de vuelta (desde el 6/02, 08:15)',''],
+  ['flybus','Mirar horarios del bus del aeropuerto, sobre todo el del domingo temprano','']
+ ]},
+ {g:'Ropa (en capas)', items:[
+  ['base','Primera capa térmica (merino o sintética), arriba y abajo','Nada de algodón: guarda la humedad y enfría.'],
+  ['medio','Capa media: polar o lana',''],
+  ['campera','Campera de abrigo y pantalón impermeable o de nieve',''],
+  ['botas','Botas abrigadas con buena suela','Las calles están heladas y hay mucha nieve.'],
+  ['spikes','Crampones para calzado (broddar)','Se compran en Tromsø en cualquier supermercado o tienda deportiva.'],
+  ['gorro','Gorro, cuello o buff y guantes (más unos finitos para la cámara)',''],
+  ['medias','Medias de lana (2–3 pares)',''],
+  ['traje-baño','Traje de baño, por si van a la sauna','']
+ ]},
+ {g:'Equipo', items:[
+  ['powerbank','Batería externa','El frío descarga el celular muy rápido. Guardalo en un bolsillo interior.'],
+  ['tripode','Trípode chico para el celular','Para fotos de auroras de 3 a 10 s de exposición.'],
+  ['frontal','Linterna frontal con luz roja','Para caminar de noche sin arruinarle la foto a nadie.'],
+  ['termo','Termo','Para algo caliente en las noches de auroras.']
+ ]},
+ {g:'Documentos y apps', items:[
+  ['dni','Pasaporte o DNI','Noruega está en Schengen, pero piden documento en el vuelo.'],
+  ['app-norwegian','App de Norwegian, con la reserva cargada','Tarjetas de embarque y avisos de puerta.'],
+  ['app-bus','App Svipper (buses de Tromsø)','Para pagar el bus urbano.'],
+  ['tarjeta','Tarjeta de crédito o débito sin comisión','En Noruega casi no se usa efectivo.'],
+  ['offline','Mapa de Tromsø descargado sin conexión','']
+ ]}
+];
+
+const EQUIPAJE = 'Tarifa LowFare: solo entra 1 bolso de mano chico bajo el asiento (30×20×40 cm). La valija de cabina o la facturada se pagan aparte. Con ropa de invierno, conviene viajar con la campera y las botas puestas, o sumar equipaje en la app de Norwegian.';
+
+/* ============================== ESTADO ============================== */
+const API = '/api/state';
+const LS = {state:'tos-state', pend:'tos-pending', me:'tos-me', aux:'tos-aux', theme:'tos-theme'};
+let S = emptyState();
+let pending = [];
+let syncStatus = 'Sin sincronizar';
+let me = null;
+let aux = {weather:null, clouds:null, aurora:null, flight:null, fx:null};
+let curTab = 'hoy';
+
+function emptyState(){ return {v:1, comments:{}, likes:{}, checks:{}, gates:{}, days:{}, notes:[]}; }
+function lsGet(k, def){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; }catch(e){ return def; } }
+function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+// Cada cambio es una "operación" que se puede volver a aplicar sobre la última versión del servidor.
+// Así, si dos personas tocan cosas distintas al mismo tiempo, no se pisan.
+function applyOp(st, op){
+ st.comments = st.comments || {}; st.likes = st.likes || {}; st.checks = st.checks || {}; st.gates = st.gates || {}; st.days = st.days || {}; st.notes = st.notes || [];
+ switch(op.type){
+  case 'comment': { const a = st.comments[op.key] = st.comments[op.key] || []; if(!a.some(c => c.id === op.c.id)) a.push(op.c); break; }
+  case 'uncomment': { const a = st.comments[op.key] || []; st.comments[op.key] = a.filter(c => c.id !== op.id); break; }
+  case 'like': { const a = new Set(st.likes[op.place] || []); op.on ? a.add(op.who) : a.delete(op.who); st.likes[op.place] = [...a]; break; }
+  case 'check': { const o = st.checks[op.id] = st.checks[op.id] || {}; if(op.on) o[op.who] = 1; else delete o[op.who]; break; }
+  case 'gate': { st.gates[op.leg] = {val:op.val, by:op.by, t:op.t}; break; }
+  case 'day': { st.days[op.date] = {text:op.text, by:op.by, t:op.t}; break; }
+  case 'note': { if(!st.notes.some(n => n.id === op.n.id)) st.notes.push(op.n); break; }
+  case 'unnote': { st.notes = st.notes.filter(n => n.id !== op.id); break; }
+ }
+ return st;
+}
+function doOp(op){
+ applyOp(S, op); pending.push(op);
+ lsSet(LS.state, S); lsSet(LS.pend, pending);
+ renderAll(); pushSync();
+}
+let syncing = false, again = false;
+async function fetchT(url, opts, ms){ const c = new AbortController(); const t = setTimeout(() => c.abort(), ms || 9000); try{ return await fetch(url, Object.assign({signal:c.signal}, opts || {})); } finally { clearTimeout(t); } }
+async function pushSync(){
+ if(syncing){ again = true; return; }
+ syncing = true; setSync('Sincronizando…');
+ try{
+  const r = await fetchT(API, {cache:'no-store'});
+  if(!r.ok) throw new Error('GET ' + r.status);
+  let remote = await r.json();
+  if(!remote || typeof remote !== 'object') remote = emptyState();
+  const sending = pending.slice();
+  sending.forEach(op => applyOp(remote, op));
+  if(sending.length){
+   const w = await fetchT(API, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(remote)});
+   if(!w.ok) throw new Error('POST ' + w.status);
+   pending = pending.slice(sending.length); lsSet(LS.pend, pending);
+  }
+  S = remote; pending.forEach(op => applyOp(S, op)); lsSet(LS.state, S);
+  setSync('Sincronizado ' + new Date().toLocaleTimeString('es-AR', {hour:'2-digit', minute:'2-digit', hour12:false}));
+  renderAll();
+ }catch(e){
+  setSync(pending.length ? 'Sin conexión · ' + pending.length + ' cambio' + (pending.length > 1 ? 's' : '') + ' por subir' : 'Sin conexión: copia guardada');
+ }finally{
+  syncing = false;
+  if(again){ again = false; pushSync(); }
+ }
+}
+function setSync(t){ syncStatus = t; const el = document.getElementById('syncStatus'); if(el) el.textContent = t; }
+
+/* ============================== UTILIDADES ============================== */
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtT = d => new Date(d).toLocaleTimeString('es-AR', {timeZone:TZ, hour:'2-digit', minute:'2-digit', hour12:false});
+const dKey = d => new Date(d).toLocaleDateString('en-CA', {timeZone:TZ});
+const WD = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const MO = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function dayName(k){ const [y,m,d] = k.split('-').map(Number); const dt = new Date(Date.UTC(y, m-1, d, 12)); return {wd:WD[dt.getUTCDay()], d, mo:MO[m-1], short:d + '/' + String(m).padStart(2,'0')}; }
+function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+function ago(iso){ const m = Math.round((Date.now() - new Date(iso)) / 60000); if(m < 1) return 'recién'; if(m < 60) return 'hace ' + m + ' min'; const h = Math.round(m/60); if(h < 24) return 'hace ' + h + ' h'; return new Date(iso).toLocaleDateString('es-AR', {day:'numeric', month:'short'}); }
+function toast(t){ const el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2200); }
+const imgQ = q => 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q);
+const mapQ = (la, lo) => 'https://www.google.com/maps/dir/?api=1&destination=' + la + ',' + lo;
+function initials(n){ return n.slice(0,2); }
+function needMe(){ if(me) return true; toast('Primero elegí quién sos, arriba de todo'); document.getElementById('whoRow').scrollIntoView({behavior:'smooth', block:'center'}); return false; }
+function tripMode(){ const n = Date.now(); if(n < new Date(DAYS[0] + 'T00:00:00+01:00')) return 'antes'; if(n > new Date(TRIP_END).getTime() + 6*3600e3) return 'despues'; return 'durante'; }
+
+/* Sol y luna (cálculo astronómico aproximado, funciona sin internet) */
+const RAD = Math.PI / 180;
+function sunTimes(k, alt){
+ const n = Math.round(new Date(k + 'T12:00:00Z') / 86400000 + 2440587.5 - 2451545), Js = n - TOS.lon/360;
+ const M = (357.5291 + 0.98560028*Js) % 360, C = 1.9148*Math.sin(M*RAD) + 0.02*Math.sin(2*M*RAD) + 0.0003*Math.sin(3*M*RAD);
+ const L = (M + C + 180 + 102.9372) % 360, Jt = 2451545 + Js + 0.0053*Math.sin(M*RAD) - 0.0069*Math.sin(2*L*RAD);
+ const sd = Math.sin(L*RAD)*Math.sin(23.44*RAD), cd = Math.cos(Math.asin(sd));
+ const cw = (Math.sin(alt*RAD) - Math.sin(TOS.lat*RAD)*sd) / (Math.cos(TOS.lat*RAD)*cd);
+ if(cw > 1 || cw < -1) return null;
+ const w = Math.acos(cw)/RAD, j = x => new Date((x - 2440587.5)*86400000);
+ return {rise:j(Jt - w/360), set:j(Jt + w/360)};
+}
+function moonInfo(date){
+ const jd = date/86400000 + 2440587.5, p = (((jd - 2451550.1)/29.530588853) % 1 + 1) % 1;
+ const illum = (1 - Math.cos(2*Math.PI*p)) / 2;
+ const name = p < .03 || p > .97 ? 'Luna nueva' : p < .22 ? 'Creciente' : p < .28 ? 'Cuarto creciente' : p < .47 ? 'Creciente gibosa' : p < .53 ? 'Luna llena' : p < .72 ? 'Menguante gibosa' : p < .78 ? 'Cuarto menguante' : 'Menguante';
+ return {illum, name};
+}
+
+/* ============================== DATOS EXTERNOS ============================== */
+async function loadWeather(){
+ try{
+  const u = 'https://api.open-meteo.com/v1/forecast?latitude=' + TOS.lat + '&longitude=' + TOS.lon + '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,wind_speed_10m_max&timezone=Europe%2FOslo&forecast_days=16';
+  const r = await fetchT(u); if(!r.ok) throw 0; aux.weather = await r.json(); aux.weather._t = new Date().toISOString(); saveAux();
+ }catch(e){}
+}
+const SPOTS = [
+ {id:'tos', n:'Tromsø', la:69.65, lo:18.96},
+ {id:'kva', n:'Kvaløya (oeste)', la:69.70, lo:18.30},
+ {id:'sk', n:'Skibotn', la:69.39, lo:20.27},
+ {id:'fi', n:'Kilpisjärvi (Finlandia)', la:69.05, lo:20.79}
+];
+async function loadClouds(){
+ try{
+  const u = 'https://api.open-meteo.com/v1/forecast?latitude=' + SPOTS.map(s => s.la).join(',') + '&longitude=' + SPOTS.map(s => s.lo).join(',') + '&hourly=cloud_cover&timezone=Europe%2FOslo&forecast_days=16';
+  const r = await fetchT(u); if(!r.ok) throw 0; let j = await r.json(); if(!Array.isArray(j)) j = [j];
+  aux.clouds = {t:new Date().toISOString(), spots:j.map((x, i) => ({id:SPOTS[i].id, time:x.hourly.time, cc:x.hourly.cloud_cover}))}; saveAux();
+ }catch(e){}
+}
+async function loadAurora(){
+ try{
+  const r = await fetchT('/api/aurora', {}, 15000); if(!r.ok) throw 0; aux.aurora = await r.json(); saveAux();
+ }catch(e){}
+}
+async function loadFlight(){
+ try{
+  const r = await fetchT('/api/flight', {cache:'no-store'}, 12000); if(!r.ok) throw 0; aux.flight = await r.json(); saveAux();
+ }catch(e){}
+}
+async function loadFx(){
+ try{
+  const r = await fetchT('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=NOK'); if(!r.ok) throw 0; const j = await r.json(); if(j.rates && j.rates.NOK){ aux.fx = {rate:j.rates.NOK, date:j.date}; saveAux(); }
+ }catch(e){}
+}
+function saveAux(){ lsSet(LS.aux, aux); }
+const fxRate = () => (aux.fx && aux.fx.rate) || 10.7;
+
+/* Pronóstico de auroras: combina actividad (Kp de NOAA) con nubes (Open-Meteo) para cada noche */
+function kpFactor(kp){ if(kp == null) return null; if(kp < 1) return .3; if(kp < 2) return .5; if(kp < 3) return .7; if(kp < 4) return .85; return 1; }
+function nightWindow(k){ const s = new Date(k + 'T18:00:00+01:00').getTime(); return [s, s + 8*3600e3]; }
+function nightForecast(k){
+ const [a, b] = nightWindow(k);
+ let kp = null, kpSrc = null;
+ const A = aux.aurora;
+ if(A && Array.isArray(A.kp3)){
+  const vals = A.kp3.filter(r => { const t = new Date(r.t).getTime(); return t + 3*3600e3 > a && t < b; }).map(r => r.kp);
+  if(vals.length){ kp = Math.max(...vals); kpSrc = 'NOAA, 3 días'; }
+ }
+ if(kp == null && A && Array.isArray(A.outlook)){
+  const o = A.outlook.find(r => r.d === k); if(o){ kp = o.kp; kpSrc = 'NOAA, 27 días (aprox.)'; }
+ }
+ let spots = null;
+ if(aux.clouds){
+  spots = aux.clouds.spots.map(s => {
+   const v = []; s.time.forEach((t, i) => { const ms = new Date(t + ':00+01:00').getTime(); if(ms >= a && ms < b && s.cc[i] != null) v.push(s.cc[i]); });
+   return v.length ? {id:s.id, n:SPOTS.find(x => x.id === s.id).n, cc:Math.round(v.reduce((x, y) => x + y, 0)/v.length)} : null;
+  }).filter(Boolean);
+  if(!spots.length) spots = null;
+ }
+ const moon = moonInfo(new Date(k + 'T23:00:00+01:00'));
+ const f = kpFactor(kp);
+ let chance = null, basis = '';
+ if(spots){
+  const best = Math.min(...spots.map(s => s.cc));
+  chance = Math.round((f == null ? .6 : f) * (1 - best/100) * 100);
+  basis = f == null ? 'nubes (sin pronóstico de actividad todavía)' : 'actividad y nubes';
+ } else if(f != null){
+  chance = Math.round(f * 55); basis = 'solo actividad; las nubes se pronostican 16 días antes';
+ }
+ return {k, kp, kpSrc, spots, moon, chance, basis};
+}
+function chanceLevel(c){ if(c == null) return {t:'Sin datos', cls:'', col:'var(--mut)'}; if(c >= 55) return {t:'Alta', cls:'ok', col:'var(--green)'}; if(c >= 30) return {t:'Media', cls:'warn', col:'var(--warm)'}; return {t:'Baja', cls:'bad', col:'var(--red)'}; }
+function gaugeSvg(c, size){
+ size = size || 74; const r = size/2 - 6, L = 2*Math.PI*r, lv = chanceLevel(c), v = c == null ? 0 : c;
+ return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" aria-hidden="true"><circle cx="' + size/2 + '" cy="' + size/2 + '" r="' + r + '" fill="none" stroke="var(--line)" stroke-width="8"/><circle cx="' + size/2 + '" cy="' + size/2 + '" r="' + r + '" fill="none" stroke="' + lv.col + '" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + (L*v/100).toFixed(1) + ' ' + L.toFixed(1) + '" transform="rotate(-90 ' + size/2 + ' ' + size/2 + ')"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-family="IBM Plex Mono" font-size="' + (size/4.2) + '" fill="var(--ink)">' + (c == null ? '–' : c + '%') + '</text></svg>';
+}
+// Avinor lista el mismo número de vuelo en varios días: nos quedamos con el de nuestra fecha.
+function liveFlight(fl){
+ const F = aux.flight; if(!F || !Array.isArray(F.flights)) return [];
+ return F.flights.filter(x => x.id === fl.id && x.sched && Math.abs(new Date(x.sched) - new Date(x.dir === 'D' ? fl.dep : fl.arr)) < 6*3600e3);
+}
+
+/* ============================== RENDER ============================== */
+const TABS = [['hoy','Hoy'],['vuelos','Vuelos'],['auroras','Auroras'],['plan','Plan'],['lugares','Lugares'],['mapa','Mapa'],['consejos','Consejos'],['frases','Frases'],['llevar','Para llevar'],['info','Info']];
+function renderShell(){
+ document.getElementById('tabs').innerHTML = TABS.map(([id, n]) => '<button role="tab" data-tab="' + id + '" aria-selected="' + (id === curTab) + '">' + n + '</button>').join('');
+ document.getElementById('main').innerHTML = TABS.map(([id]) => '<section class="tab' + (id === curTab ? ' on' : '') + '" id="tab-' + id + '" role="tabpanel"></section>').join('');
+ document.getElementById('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if(b) go(b.dataset.tab); });
+}
+function go(tab){
+ curTab = tab;
+ document.querySelectorAll('#tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+ document.querySelectorAll('section.tab').forEach(s => s.classList.toggle('on', s.id === 'tab-' + tab));
+ try{ history.replaceState(null, '', '#' + tab); }catch(e){}
+ if(tab === 'mapa') initMap();
+ const nav = document.getElementById('tabs'); if(window.scrollY > nav.offsetTop) window.scrollTo({top:nav.offsetTop});
+}
+function renderWho(){
+ document.getElementById('whoRow').innerHTML = '<span class="lbl">¿Quién sos?</span>' + PEOPLE.map(p => '<button class="pchip" data-me="' + esc(p) + '" aria-pressed="' + (me === p) + '">' + esc(p) + '</button>').join('');
+}
+function renderCount(){
+ const box = document.getElementById('countBox'), mode = tripMode();
+ if(mode === 'antes'){
+  const ms = Math.max(0, new Date(DEPART) - Date.now());
+  const d = Math.floor(ms/86400e3), h = Math.floor(ms/3600e3) % 24, m = Math.floor(ms/60e3) % 60, s = Math.floor(ms/1e3) % 60;
+  box.innerHTML = '<div class="count" aria-label="Faltan ' + d + ' días"><div><b>' + d + '</b><span>días</span></div><div><b>' + String(h).padStart(2,'0') + '</b><span>horas</span></div><div><b>' + String(m).padStart(2,'0') + '</b><span>min</span></div><div><b>' + String(s).padStart(2,'0') + '</b><span>seg</span></div></div><div class="count-label">para que despegue el DY1147 de Múnich</div>';
+ } else if(mode === 'durante'){
+  const k = dKey(Date.now()), i = DAYS.indexOf(k);
+  box.innerHTML = '<div class="count"><div><b>' + (i >= 0 ? 'Día ' + (i+1) : '¡Ya!') + '</b><span>de 4</span></div></div><div class="count-label">' + (i >= 0 ? cap(dayName(k).wd) + ' ' + dayName(k).d + ' de febrero' : '') + '</div>';
+ } else {
+  box.innerHTML = '<div class="count-label">¡Qué viaje! El plan y los comentarios quedan acá de recuerdo.</div>';
+ }
+}
+
+function commentsHtml(key, open){
+ const list = (S.comments[key] || []).slice().sort((a, b) => a.t < b.t ? -1 : 1);
+ return '<details class="cm"' + (open ? ' open' : '') + '><summary>' + (list.length ? '💬 ' + list.length + ' comentario' + (list.length > 1 ? 's' : '') : '💬 Comentar') + '</summary>'
+  + list.map(c => '<div class="cmi"><span class="by">' + esc(c.by) + '</span><span class="ts">' + esc(ago(c.t)) + '</span>' + (c.by === me ? '<button class="x" data-uncomment="' + esc(key) + '|' + esc(c.id) + '" aria-label="Borrar comentario">borrar</button>' : '') + '<br>' + esc(c.text) + '</div>').join('')
+  + '<form class="cmf" data-comment="' + esc(key) + '"><input type="text" name="t" maxlength="500" placeholder="' + (me ? 'Escribí como ' + esc(me) + '…' : 'Elegí quién sos para comentar') + '" aria-label="Comentario"><button class="btn sm" type="submit">Enviar</button></form></details>';
+}
+
+function nextEvents(n){
+ const now = Date.now();
+ return EVENTS.filter(e => new Date(e.end || e.t).getTime() > now).slice(0, n);
+}
+function eventRow(e){
+ const k = dKey(e.t), dn = dayName(k);
+ return '<div class="row"><div class="when">' + dn.short + '<br>' + fmtT(e.t) + '</div><div><strong>' + esc(e.title) + '</strong><span class="s">' + esc(e.sub || '') + '</span></div></div>';
+}
+
+function renderHoy(){
+ const el = document.getElementById('tab-hoy'), mode = tripMode(), todayK = dKey(Date.now());
+ let html = '';
+ // Plan de hoy (durante)
+ if(mode === 'durante' && DAYS.includes(todayK)){
+  const txt = (S.days[todayK] && S.days[todayK].text) || DEFAULT_DAY[todayK];
+  html += '<div class="card"><div class="eyebrow">Hoy</div><h3>' + cap(dayName(todayK).wd) + ' ' + dayName(todayK).d + '</h3><p style="margin:0">' + esc(txt) + '</p></div>';
+ }
+ // Próximos eventos
+ const nx = nextEvents(3);
+ html += '<div class="card"><div class="eyebrow">Lo próximo</div>' + (nx.length ? nx.map(eventRow).join('') : '<p class="empty">No hay nada más reservado.</p>') + '</div>';
+ // Vuelo próximo
+ const f = FLIGHTS.find(x => new Date(x.arr).getTime() > Date.now());
+ if(f) html += flightCard(f, true);
+ // Auroras + clima
+ const nightK = mode === 'durante' ? (DAYS.includes(todayK) && todayK !== DAYS[3] ? todayK : null) : (mode === 'antes' ? DAYS[0] : null);
+ let aur = '';
+ if(nightK){
+  const nf = nightForecast(nightK), lv = chanceLevel(nf.chance);
+  aur = '<div class="card" style="margin:0"><div class="eyebrow">Auroras · noche del ' + dayName(nightK).short + '</div><div class="gauge">' + gaugeSvg(nf.chance) + '<div><div class="lvl" style="color:' + lv.col + '">' + lv.t + '</div><div class="note">' + (nf.chance == null ? 'El pronóstico aparece unas semanas antes.' : 'Según ' + esc(nf.basis)) + '</div></div></div><button class="btn sm alt" data-go="auroras">Ver detalle</button></div>';
+ } else {
+  aur = '<div class="card" style="margin:0"><div class="eyebrow">Auroras</div><p class="empty">Mirá la pestaña Auroras.</p><button class="btn sm alt" data-go="auroras">Ver</button></div>';
+ }
+ html += '<div class="grid2" style="margin-bottom:14px">' + aur + weatherMini() + '</div>';
+ // Conversor
+ html += '<div class="card"><div class="eyebrow">Coronas noruegas</div><div class="fx" style="margin-top:8px"><input type="number" id="fxEur" value="10" inputmode="decimal" aria-label="Euros"> <span>€ =</span> <input type="number" id="fxNok" value="' + Math.round(10*fxRate()) + '" inputmode="decimal" aria-label="Coronas"> <span>NOK</span></div><p class="note" style="margin:6px 0 0">1 € = ' + fxRate().toFixed(2) + ' NOK' + (aux.fx ? ' (' + esc(aux.fx.date) + ')' : ' (E)') + '. Truco: dividí las coronas por 10 y restale un poco.</p></div>';
+ // Checklist personal
+ html += checkSummary();
+ // Notas
+ html += notesCard(mode === 'durante' ? todayK : null);
+ el.innerHTML = html;
+ const eur = document.getElementById('fxEur'), nok = document.getElementById('fxNok');
+ eur.addEventListener('input', () => nok.value = Math.round(Number(eur.value || 0) * fxRate()));
+ nok.addEventListener('input', () => eur.value = (Number(nok.value || 0) / fxRate()).toFixed(2));
+}
+const WMO = c => c == null ? '' : c === 0 ? '☀️' : c <= 2 ? '🌤️' : c === 3 ? '☁️' : c <= 48 ? '🌫️' : c <= 57 ? '🌦️' : c <= 67 ? '🌧️' : c <= 77 ? '🌨️' : c <= 82 ? '🌧️' : c <= 86 ? '❄️' : '⛈️';
+function weatherMini(){
+ const W = aux.weather;
+ let body;
+ if(W && W.current){
+  body = '<div style="display:flex;align-items:center;gap:10px;margin:6px 0"><span style="font-size:30px">' + WMO(W.current.weather_code) + '</span><span class="big">' + Math.round(W.current.temperature_2m) + '°</span></div><p class="note" style="margin:0">Sensación ' + Math.round(W.current.apparent_temperature) + '° · viento ' + Math.round(W.current.wind_speed_10m) + ' km/h · ' + esc(ago(W._t)) + '</p>';
+ } else body = '<p class="empty">Se carga cuando haya internet. En febrero suele hacer entre −7° y −1° (E).</p>';
+ return '<div class="card" style="margin:0"><div class="eyebrow">Ahora en Tromsø</div>' + body + '<button class="btn sm alt" data-go="info" style="margin-top:8px">Clima del viaje</button></div>';
+}
+function checkSummary(){
+ const all = CHECK.flatMap(g => g.items);
+ if(!me) return '<div class="card"><div class="eyebrow">Para llevar</div><p class="empty">Elegí quién sos para ver tu lista.</p></div>';
+ const done = all.filter(i => S.checks[i[0]] && S.checks[i[0]][me]).length;
+ const next = all.filter(i => !(S.checks[i[0]] && S.checks[i[0]][me])).slice(0, 3);
+ return '<div class="card"><div class="eyebrow">Tu lista, ' + esc(me) + '</div><div class="progress"><span style="width:' + Math.round(done/all.length*100) + '%"></span></div><p class="note" style="margin:0 0 6px">' + done + ' de ' + all.length + ' listos</p>' + next.map(i => '<div class="row"><div><strong>' + esc(i[1]) + '</strong></div></div>').join('') + '<button class="btn sm alt" data-go="llevar" style="margin-top:6px">Ver la lista</button></div>';
+}
+function notesCard(dayK){
+ const list = (S.notes || []).filter(n => !dayK || dKey(n.t) === dayK).sort((a, b) => a.t < b.t ? 1 : -1).slice(0, 8);
+ return '<div class="card"><div class="eyebrow">Notas del grupo' + (dayK ? ' · hoy' : '') + '</div>'
+  + (list.length ? list.map(n => '<div class="cmi"><span class="by">' + esc(n.by) + '</span><span class="ts">' + esc(ago(n.t)) + '</span>' + (n.by === me ? '<button class="x" data-unnote="' + esc(n.id) + '">borrar</button>' : '') + '<br>' + esc(n.text) + '</div>').join('') : '<p class="empty">Todavía no hay notas. Sirven para avisos rápidos: "nos vemos en el hotel a las 18:45".</p>')
+  + '<form class="cmf" data-note="1"><input type="text" name="t" maxlength="500" placeholder="Nota rápida para todos…" aria-label="Nota"><button class="btn sm" type="submit">Publicar</button></form></div>';
+}
+
+function flightCard(f, compact){
+ const live = liveFlight(f);
+ const depLive = live.find(x => x.dir === 'D'), arrLive = live.find(x => x.dir === 'A');
+ const gate = f.leg === 'ret' && depLive && depLive.gate ? {v:depLive.gate, live:true} : (S.gates[f.leg] && S.gates[f.leg].val ? {v:S.gates[f.leg].val, live:false, by:S.gates[f.leg].by, t:S.gates[f.leg].t} : null);
+ let status = '', newTime = null;
+ const L = f.leg === 'ret' ? depLive : arrLive;
+ if(L){
+  if(L.statusText) status = L.statusText; else if(L.delayed) status = 'Demorado';
+  if(L.statusTime) newTime = L.statusTime;
+ }
+ const ms = new Date(f.dep) - Date.now();
+ const soon = ms > 0 && ms < 48*3600e3;
+ let liveNote;
+ if(L) liveNote = 'Flight data from Avinor (aeropuertos de Noruega) · ' + esc(ago(aux.flight.updated));
+ else if(soon) liveNote = 'Todavía sin datos en vivo: Avinor los publica unas horas antes.';
+ else liveNote = 'Los datos en vivo (puerta, demoras, cinta) aparecen el día del vuelo.';
+ const gateNote = f.leg === 'out' ? 'La puerta en Múnich se anuncia ~1 h antes. La carga a mano el primero que la vea, en la pestaña Vuelos; también llega por la app de Norwegian.' : 'La puerta en Tromsø se carga sola desde Avinor.';
+ return '<div class="flight"><div class="top"><span class="code">' + f.id + ' · ' + f.label + '</span><span>' + cap(dayName(f.date).wd) + ' ' + dayName(f.date).d + ' de febrero</span></div>'
+  + '<div class="legs"><div class="ap"><b>' + f.from + '</b><span>' + esc(f.fromName) + '</span><div class="time">' + fmtT(f.dep) + '</div></div>'
+  + '<div class="mid"><svg width="44" height="20" viewBox="0 0 44 20" aria-hidden="true"><path d="M2 10h36" stroke="#5ef2a8" stroke-width="2" stroke-dasharray="3 3"/><path d="M36 4l6 6-6 6" fill="none" stroke="#5ef2a8" stroke-width="2"/></svg>' + f.dur + '</div>'
+  + '<div class="ap r"><b>' + f.to + '</b><span>' + esc(f.toName) + '</span><div class="time">' + fmtT(f.arr) + '</div></div></div>'
+  + '<dl><div><dt>Puerta</dt><dd class="' + (gate && gate.live ? 'live' : '') + '">' + (gate ? esc(gate.v) : '—') + '</dd></div>'
+  + '<div><dt>Estado</dt><dd class="live">' + (status ? esc(status) + (newTime ? ' ' + fmtT(newTime) : '') : '—') + '</dd></div>'
+  + (f.leg === 'out' ? '<div><dt>Cinta de equipaje</dt><dd>' + (arrLive && arrLive.belt ? esc(arrLive.belt) : '—') + '</dd></div>' : '<div><dt>Check-in</dt><dd>' + (depLive && depLive.checkin ? esc(depLive.checkin) : '—') + '</dd></div>')
+  + '</dl><p class="note" style="color:#b9cbe6;margin:10px 0 0">' + liveNote + (gate && !gate.live ? ' Puerta cargada por ' + esc(gate.by) + ', ' + esc(ago(gate.t)) + '.' : '') + '</p>'
+  + (compact ? '' : '<p class="note" style="color:#b9cbe6;margin:6px 0 0">' + gateNote + '</p>'
+    + '<form class="cmf" data-gate="' + f.leg + '" style="margin-top:10px"><input type="text" name="g" maxlength="8" placeholder="Puerta, ej. K12" aria-label="Puerta"><button class="btn sm" type="submit">Guardar puerta</button></form>'
+    + '<div class="btns"><a class="btn sm alt" href="https://www.flightradar24.com/data/flights/' + f.id.toLowerCase() + '" target="_blank" rel="noopener">Seguir en Flightradar24</a><a class="btn sm alt" href="https://www.google.com/search?q=' + f.id + '+flight+status" target="_blank" rel="noopener">Estado en Google</a></div>')
+  + '</div>';
+}
+function renderVuelos(){
+ const el = document.getElementById('tab-vuelos');
+ el.innerHTML = '<h2>Vuelos</h2><p class="lede">Norwegian, ida y vuelta desde Múnich. El código de reserva y el número de billete están en el mail de Norwegian del 16/12 (no los dejo acá porque esta página es pública).</p>'
+  + FLIGHTS.map(f => flightCard(f, false)).join('')
+  + '<div class="warnbox"><b>Equipaje.</b> ' + EQUIPAJE + '</div>'
+  + '<div class="card"><h3>Ir y volver del aeropuerto</h3><div class="row"><div><strong>Flybussen</strong><span class="s">Bus directo aeropuerto ↔ centro, ~15 min. Unos 150 NOK (E). Coincide con los vuelos.</span></div></div><div class="row"><div><strong>Bus urbano (líneas 40 y 42)</strong><span class="s">Más barato, ~50 NOK (E); se paga con la app Svipper.</span></div></div><div class="row"><div><strong>Taxi</strong><span class="s">~250–400 NOK (E). Para el domingo a las 6:15 conviene pedirlo la noche anterior, y entre cinco sale bien.</span></div></div></div>'
+  + commentsHtml('vuelos');
+}
+
+function renderAuroras(){
+ const el = document.getElementById('tab-auroras'), A = aux.aurora;
+ const nights = DAYS.slice(0, 3).map(nightForecast);
+ const daysTo = Math.ceil((new Date(DAYS[0] + 'T00:00:00+01:00') - Date.now())/86400e3);
+ let html = '<h2>Auroras</h2><p class="lede">La probabilidad la calcula la app con dos datos: la actividad del sol (índice Kp de NOAA) y las nubes de cada zona (Open-Meteo). En Tromsø, con Kp 2 o 3 ya se ven bien: lo que más importa es que el cielo esté despejado, y por eso los tours manejan hasta donde no hay nubes.</p>';
+ if(daysTo > 27) html += '<div class="warnbox">Faltan ' + daysTo + ' días: todavía es muy pronto. El pronóstico de actividad sale ~27 días antes (desde el 8/01) y el de nubes, ~16 días antes (desde el 19/01). Mientras, la buena noticia es la luna: <b>el 6/02 hay luna nueva</b>, así que las tres noches van a estar bien oscuras.</div>';
+ // Ahora
+ const ov = A && A.ovation && A.ovation.prob != null ? A.ovation : null;
+ const kpNow = A && Array.isArray(A.kp3) ? A.kp3.filter(r => new Date(r.t) <= Date.now()).slice(-1)[0] : null;
+ html += '<div class="card"><div class="eyebrow">Ahora mismo sobre Tromsø</div><div class="gauge">' + gaugeSvg(ov ? Math.round(ov.prob) : null, 80) + '<div><div class="lvl">' + (ov ? Math.round(ov.prob) + '% de aurora' : 'Sin datos') + '</div><div class="note">' + (ov ? 'Modelo OVATION de NOAA, para la próxima media hora. Solo cuenta la actividad, no las nubes ni si es de día.' : 'Se carga cuando haya internet.') + (kpNow ? ' Kp actual: <b>' + kpNow.kp.toFixed(1) + '</b>.' : '') + '</div></div></div></div>';
+ // Noches
+ html += '<h3 style="margin:22px 0 10px">Las noches del viaje</h3><div class="nights">' + nights.map(n => {
+  const lv = chanceLevel(n.chance), dn = dayName(n.k), ev = EVENTS.find(e => e.kind === 'tour' && dKey(e.t) === n.k);
+  return '<div class="card night" style="margin:0"><div class="eyebrow">' + cap(dn.wd) + ' ' + dn.d + '/02 · 18 a 2 h</div><div class="gauge">' + gaugeSvg(n.chance) + '<div><div class="lvl" style="color:' + lv.col + '">' + lv.t + '</div><div class="note">' + (n.chance == null ? 'Todavía sin pronóstico' : 'Por ' + esc(n.basis)) + '</div></div></div>'
+   + '<dl class="kv"><dt>Actividad</dt><dd>' + (n.kp != null ? 'Kp ' + n.kp.toFixed(1) + ' <span class="note">(' + esc(n.kpSrc) + ')</span>' : '—') + '</dd><dt>Luna</dt><dd>' + esc(n.moon.name) + ', ' + Math.round(n.moon.illum*100) + '% iluminada</dd><dt>Plan</dt><dd>' + (ev ? esc(ev.title.replace('Auroras: ', '')) : 'Libre: auroras desde la ciudad') + '</dd></dl>'
+   + (n.spots ? '<div class="spots">' + n.spots.map(s => '<div class="spot"><span>' + esc(s.n) + '</span><div class="bar"><span style="width:' + s.cc + '%;background:' + (s.cc < 40 ? 'var(--green)' : s.cc < 75 ? 'var(--warm)' : 'var(--red)') + '"></span></div><span class="mono">' + s.cc + '%</span></div>').join('') + '<p class="note" style="margin:2px 0 0">Nubes promedio en la noche (menos es mejor).</p></div>' : '')
+   + '</div>';
+ }).join('') + '</div>';
+ // Kp 3 días
+ if(A && Array.isArray(A.kp3) && A.kp3.length) html += '<div class="card" style="margin-top:14px"><div class="eyebrow">Kp previsto, próximos 3 días</div>' + kpChart(A.kp3) + '<p class="note" style="margin:4px 0 0">Bloques de 3 horas, hora de Tromsø. Desde Kp 2 se ven auroras en Tromsø con cielo despejado; desde Kp 4, suelen ser fuertes.</p></div>';
+ html += '<div class="card" style="margin-top:14px"><h3>Cómo leer esto</h3><div class="row"><div><strong>Alta (55% o más)</strong><span class="s">Hay actividad y algún lugar cercano va a estar despejado. Salí.</span></div></div><div class="row"><div><strong>Media (30–55%)</strong><span class="s">Vale la pena, sobre todo con tour, que maneja hasta donde no hay nubes.</span></div></div><div class="row"><div><strong>Baja (menos de 30%)</strong><span class="s">Mucha nube en todas las zonas o actividad muy baja. Igual pueden aparecer: las auroras cambian en minutos.</span></div></div><p class="note">Es una estimación hecha por esta app, no un pronóstico oficial. Se actualiza cada vez que abrís la página con internet' + (A ? ' (última: ' + esc(ago(A.updated)) + ')' : '') + '.</p><div class="btns"><a class="btn sm alt" href="https://www.yr.no/en/map/cloud-cover/1-305409/Norway/Troms/Troms%C3%B8/Troms%C3%B8" target="_blank" rel="noopener">Mapa de nubes (yr.no)</a><a class="btn sm alt" href="https://www.swpc.noaa.gov/products/aurora-30-minute-forecast" target="_blank" rel="noopener">NOAA: aurora 30 min</a><a class="btn sm alt" href="https://www.spaceweatherlive.com/es/actividad-auroral.html" target="_blank" rel="noopener">SpaceWeatherLive</a></div></div>';
+ html += '<div class="card"><h3>Fotos con el celular</h3><div class="row"><div><strong>Modo noche o manual</strong><span class="s">Exposición de 3 a 10 segundos, ISO 800–3200 y enfoque en infinito.</span></div></div><div class="row"><div><strong>Apoyalo</strong><span class="s">En un trípode o sobre una mochila; sin flash.</span></div></div><div class="row"><div><strong>Cuidá la batería</strong><span class="s">El frío la baja rapidísimo: llevá el celular adentro de la campera y una batería externa.</span></div></div></div>';
+ html += commentsHtml('auroras');
+ el.innerHTML = html;
+}
+function kpChart(rows){
+ const now = Date.now(), rs = rows.filter(r => new Date(r.t).getTime() + 3*3600e3 > now).slice(0, 24);
+ if(!rs.length) return '<p class="empty">Sin datos.</p>';
+ const W = 380, H = 130, pad = 22, bw = (W - pad)/rs.length;
+ const col = k => k >= 5 ? 'var(--violet)' : k >= 4 ? 'var(--green)' : k >= 2 ? 'var(--teal)' : 'var(--line)';
+ let s = '<svg class="kpchart" viewBox="0 -10 ' + W + ' ' + (H + 44) + '" role="img" aria-label="Kp previsto">';
+ [0, 3, 6, 9].forEach(v => { const y = H - v/9*H; s += '<line x1="' + pad + '" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="var(--line)"/><text x="0" y="' + (y + 4) + '">' + v + '</text>'; });
+ rs.forEach((r, i) => { const h = Math.max(2, r.kp/9*H), x = pad + i*bw; s += '<rect x="' + (x + 2) + '" y="' + (H - h) + '" width="' + (bw - 4) + '" height="' + h + '" rx="3" fill="' + col(r.kp) + '"><title>' + fmtT(r.t) + ' · Kp ' + r.kp + '</title></rect>'; const hh = fmtT(r.t); if(hh.startsWith('01') || hh.startsWith('00') || i === 0){ const dn = dayName(dKey(r.t)); s += '<text x="' + (x + 2) + '" y="' + (H + 18) + '">' + dn.wd.slice(0, 3) + ' ' + dn.d + '</text>'; } });
+ return s + '</svg>';
+}
+
+function renderPlan(){
+ const el = document.getElementById('tab-plan');
+ let html = '<h2>Plan día por día</h2><p class="lede">Las salidas de auroras ya están reservadas. El resto es una propuesta: cualquiera puede editar el texto de cada día y comentar abajo.</p>';
+ DAYS.forEach(k => {
+  const dn = dayName(k), s = sunTimes(k, -0.833), n = sunTimes(k, -12);
+  const evs = EVENTS.filter(e => dKey(e.t) === k && e.kind !== 'aviso' || (dKey(e.t) === k && e.kind === 'aviso' && k === DAYS[3]));
+  const custom = S.days[k];
+  html += '<div class="card day"><div class="dh"><h3>' + cap(dn.wd) + ' ' + dn.d + '</h3><span class="sunline">☀️ ' + (s ? fmtT(s.rise) + '–' + fmtT(s.set) : '') + (n ? ' · noche cerrada desde ' + fmtT(n.set) : '') + '</span></div>'
+   + evs.map(e => '<div class="ev ' + (e.kind === 'vuelo' ? 'flt' : '') + '"><div class="t">' + fmtT(e.t) + '</div><div><strong>' + esc(e.title) + '</strong><div class="s">' + esc(e.sub || '') + (e.end && e.kind !== 'vuelo' ? ' Hasta las ' + fmtT(e.end) + '.' : '') + '</div></div></div>').join('')
+   + '<div class="ev idea"><div class="t">idea</div><div><div data-daytext="' + k + '">' + esc((custom && custom.text) || DEFAULT_DAY[k]) + '</div>' + (custom ? '<div class="note">Editado por ' + esc(custom.by) + ', ' + esc(ago(custom.t)) + '</div>' : '') + '<button class="btn sm alt" data-editday="' + k + '" style="margin-top:6px">Editar</button></div></div>'
+   + commentsHtml('day-' + k) + '</div>';
+ });
+ el.innerHTML = html;
+}
+
+let placeFilter = 'all';
+function renderLugares(){
+ const el = document.getElementById('tab-lugares');
+ const chips = '<div class="chips" role="group" aria-label="Filtrar">' + [['all', 'Todo', '']].concat(Object.entries(CATS).map(([k, v]) => [k, v.n, v.c])).map(([k, n, c]) => '<button class="chip" data-pf="' + k + '" aria-pressed="' + (placeFilter === k) + '"' + (c ? ' style="--c:' + c + '"' : '') + '>' + (c ? '<i></i>' : '') + n + '</button>').join('') + '</div>';
+ const list = PLACES.filter(p => placeFilter === 'all' || p.c === placeFilter);
+ el.innerHTML = '<h2>Lugares e ideas</h2><p class="lede">Marcá "Me interesa" para que el grupo vea qué tiene ganas de hacer cada uno, y dejá comentarios. Los precios con (E) son estimaciones por persona.</p>' + chips
+  + '<div class="grid3">' + list.map(p => {
+   const likes = S.likes[p.id] || [], mine = me && likes.includes(me);
+   return '<article class="card place" style="margin:0;--c:' + CATS[p.c].c + '">' + placeImg(p) + '<div class="tag">' + CATS[p.c].n + '</div><h3>' + esc(p.n) + '</h3><p>' + esc(p.d) + '</p><div class="meta">' + esc(p.meta) + '</div>'
+    + '<div class="likes"><button class="like" data-like="' + p.id + '" aria-pressed="' + !!mine + '">' + (mine ? '★ Me interesa' : '☆ Me interesa') + '</button>' + likes.map(n => '<span class="av' + (n === me ? ' me' : '') + '" title="' + esc(n) + '">' + esc(initials(n)) + '</span>').join('') + '</div>'
+    + '<div class="btns"><a class="btn sm" href="' + imgQ(p.q) + '" target="_blank" rel="noopener">Fotos</a><a class="btn sm alt" href="' + mapQ(p.la, p.lo) + '" target="_blank" rel="noopener">Cómo llegar</a><button class="btn sm alt" data-onmap="' + p.id + '">En el mapa</button></div>'
+    + commentsHtml('place-' + p.id) + '</article>';
+  }).join('') + '</div>';
+}
+
+let map = null, markers = {};
+function loadLeaflet(){
+ if(window.L) return Promise.resolve();
+ return new Promise((res, rej) => {
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(css);
+  const s = document.createElement('script'); s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s);
+ });
+}
+function renderMapa(){
+ const el = document.getElementById('tab-mapa');
+ if(el.dataset.done) return;
+ el.dataset.done = '1';
+ el.innerHTML = '<h2>Mapa</h2><p class="lede">Los puntos de encuentro de los tours, el aeropuerto y los lugares de la lista. Tocá un punto para ver la ficha.</p><div id="mapDiv"></div><div class="chips" style="margin-top:12px">' + Object.values(CATS).map(c => '<span class="chip" style="--c:' + c.c + ';cursor:default"><i></i>' + c.n + '</span>').join('') + '</div><p class="note">Mapa de OpenStreetMap. Necesita internet.</p>';
+}
+function initMap(focusId){
+ renderMapa();
+ loadLeaflet().then(() => {
+  const css = getComputedStyle(document.documentElement);
+  if(!map){
+   map = L.map('mapDiv', {zoomControl:true}).setView([69.6495, 18.955], 13);
+   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:18, attribution:'© OpenStreetMap'}).addTo(map);
+   PLACES.forEach(p => {
+    const c = css.getPropertyValue(CATS[p.c].c.slice(4, -1)).trim() || '#5ef2a8';
+    markers[p.id] = L.circleMarker([p.la, p.lo], {radius:p.c === 'res' ? 10 : 8, color:'#fff', weight:2, fillColor:c, fillOpacity:1}).addTo(map)
+     .bindPopup('<b>' + esc(p.n) + '</b><br>' + esc(p.d) + '<br><a href="' + mapQ(p.la, p.lo) + '" target="_blank" rel="noopener">Cómo llegar</a>');
+   });
+  }
+  setTimeout(() => { map.invalidateSize(); if(focusId && markers[focusId]){ const p = PLACES.find(x => x.id === focusId); map.setView([p.la, p.lo], p.c === 'exc' ? 10 : 15); markers[focusId].openPopup(); } }, 60);
+ }).catch(() => { document.getElementById('mapDiv').innerHTML = '<p class="empty" style="padding:16px">No se pudo cargar el mapa. ¿Hay internet?</p>'; });
+}
+
+function renderLlevar(){
+ const el = document.getElementById('tab-llevar');
+ const all = CHECK.flatMap(g => g.items);
+ const done = me ? all.filter(i => S.checks[i[0]] && S.checks[i[0]][me]).length : 0;
+ el.innerHTML = '<h2>Para llevar y hacer</h2><p class="lede">Cada uno marca lo suyo; las iniciales muestran quién ya lo tiene. En Tromsø en febrero hace entre −10° y 0°, con viento: lo que más importa son las capas, los pies y las manos.</p>'
+  + (me ? '<div class="card"><div class="eyebrow">' + esc(me) + ': ' + done + ' de ' + all.length + '</div><div class="progress"><span style="width:' + Math.round(done/all.length*100) + '%"></span></div></div>' : '<div class="warnbox">Elegí quién sos arriba para ir marcando tu lista.</div>')
+  + CHECK.map(g => '<div class="card"><h3>' + esc(g.g) + '</h3>' + g.items.map(([id, t, s]) => {
+    const who = Object.keys(S.checks[id] || {}), mine = me && who.includes(me);
+    return '<div class="ck' + (mine ? ' done' : '') + '"><input type="checkbox" id="ck-' + id + '" data-check="' + id + '"' + (mine ? ' checked' : '') + '><label for="ck-' + id + '">' + esc(t) + (s ? '<span class="s">' + esc(s) + '</span>' : '') + '</label><span class="others">' + who.filter(n => n !== me).map(n => '<span class="av" title="' + esc(n) + '">' + esc(initials(n)) + '</span>').join('') + '</span></div>';
+   }).join('') + '</div>').join('')
+  + commentsHtml('llevar');
+}
+
+function renderInfo(){
+ const el = document.getElementById('tab-info'), W = aux.weather;
+ let wx = '';
+ if(W && W.daily){
+  const rows = DAYS.map(k => { const i = W.daily.time.indexOf(k); return i < 0 ? null : {k, i}; }).filter(Boolean);
+  if(rows.length) wx = '<table class="suntable"><tr><th>Día</th><th></th><th>Mín / máx</th><th>Nieve</th><th>Viento</th></tr>' + rows.map(({k, i}) => '<tr><td>' + dayName(k).wd.slice(0, 3) + ' ' + dayName(k).d + '</td><td>' + WMO(W.daily.weather_code[i]) + '</td><td class="m">' + Math.round(W.daily.temperature_2m_min[i]) + '° / ' + Math.round(W.daily.temperature_2m_max[i]) + '°</td><td class="m">' + (W.daily.snowfall_sum[i] || 0).toFixed(0) + ' cm</td><td class="m">' + Math.round(W.daily.wind_speed_10m_max[i]) + ' km/h</td></tr>').join('') + '</table><p class="note">Pronóstico de Open-Meteo · ' + esc(ago(W._t)) + '</p>';
+ }
+ if(!wx) wx = '<p style="margin:0">El pronóstico del viaje aparece ~16 días antes (desde el 19/01). Lo normal en febrero: <b>entre −7° y −1°</b>, nieve frecuente y viento que da más sensación de frío (E).</p>';
+ const sun = '<table class="suntable"><tr><th>Día</th><th>Sale el sol</th><th>Se pone</th><th>Luz</th><th>Noche cerrada</th></tr>' + DAYS.map(k => { const s = sunTimes(k, -0.833), n = sunTimes(k, -12); const len = s ? (s.set - s.rise)/3600e3 : 0; return '<tr><td>' + dayName(k).wd.slice(0, 3) + ' ' + dayName(k).d + '</td><td class="m">' + fmtT(s.rise) + '</td><td class="m">' + fmtT(s.set) + '</td><td class="m">' + Math.floor(len) + ' h ' + String(Math.round((len % 1)*60)).padStart(2, '0') + '</td><td class="m">' + fmtT(n.set) + '</td></tr>'; }).join('') + '</table><p class="note">Calculado para Tromsø. Antes de salir el sol y después de ponerse hay más de una hora de luz azul, muy linda para fotos.</p>';
+ el.innerHTML = '<h2>Info útil</h2>'
+  + '<div class="card"><h3>Clima</h3>' + wx + '</div>'
+  + '<div class="card"><h3>Luz del día</h3>' + sun + '</div>'
+  + '<div class="grid3">'
+  + infoBox('Plata', 'Noruega usa coronas (NOK) y casi todo se paga con tarjeta, también el bus y los quioscos. No hace falta cambiar efectivo.')
+  + infoBox('Celular', 'Noruega está en el Espacio Económico Europeo: el roaming de la UE funciona como en Alemania.')
+  + infoBox('Enchufes', 'Los mismos que en Alemania (tipo C y F), a 230 V.')
+  + infoBox('Alcohol', 'Es caro. El supermercado vende cerveza hasta las 20:00 de lunes a viernes y hasta las 18:00 el sábado; el vino y lo fuerte, solo en Vinmonopolet, que el sábado cierra temprano y el domingo no abre.')
+  + infoBox('Hielo en la calle', 'Las veredas suelen estar heladas. Con crampones para calzado (broddar) se camina tranquilo; se consiguen en cualquier supermercado de Tromsø.')
+  + infoBox('Agua', 'La de la canilla es excelente. Llevá una botella y un termo.')
+  + infoBox('Emergencias', '112 policía · 113 ambulancia · 110 bomberos.')
+  + infoBox('Comer barato', 'Supermercados (Rema 1000, Kiwi, Coop) para desayunos y snacks; panaderías con kanelbolle (rollos de canela) y sopas en cafés al mediodía.')
+  + '</div>'
+  + '<div class="card" style="margin-top:14px"><h3>Contactos de los tours</h3><div class="row"><div><strong>Hello Tromsø</strong><span class="s">Auroras del jueves 4 · <a href="tel:+4799161290">+47 991 61 290</a> · <a href="mailto:mail@hellotromso.no">mail@hellotromso.no</a> · <a href="https://www.hellotromso.no" target="_blank" rel="noopener">hellotromso.no</a></span></div></div><div class="row"><div><strong>Tromsø Things to do</strong><span class="s">Tour fotográfico del viernes 5 · <a href="https://wa.me/4747744585" target="_blank" rel="noopener">WhatsApp +47 477 44 585</a> · <a href="mailto:hello@tromsothingstodo.com">hello@tromsothingstodo.com</a> · <a href="https://www.tromsothingstodo.com" target="_blank" rel="noopener">tromsothingstodo.com</a></span></div></div><p class="note">Los códigos de reserva y los enlaces para cambiarlas están en los mails del 18/12.</p></div>'
+  + commentsHtml('info');
+}
+function infoBox(t, p){ return '<div class="card" style="margin:0"><h3>' + esc(t) + '</h3><p style="margin:0;font-size:15px">' + esc(p) + '</p></div>'; }
+
+/* Fotos de Wikipedia (se guardan para verlas sin internet) */
+async function loadThumbs(){
+ aux.thumbs = aux.thumbs || {};
+ const todo = PLACES.filter(p => p.w && aux.thumbs[p.id] === undefined);
+ if(!todo.length) return false;
+ await Promise.all(todo.map(async p => {
+  try{
+   const r = await fetchT('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(p.w.replace(/ /g, '_')), {}, 8000);
+   if(!r.ok){ if(r.status === 404) aux.thumbs[p.id] = null; return; }
+   const j = await r.json();
+   const src = (j.thumbnail && j.thumbnail.source) || (j.originalimage && j.originalimage.source) || null;
+   aux.thumbs[p.id] = src ? src.replace(/\/(\d+)px-/, '/640px-') : null;
+  }catch(e){}
+ }));
+ saveAux(); return true;
+}
+const ART = {
+ res:'<rect width="400" height="150" fill="#0f2a4f"/><path d="M0 120 L80 80 L140 100 L220 60 L300 95 L400 70 V150 H0Z" fill="#163a6a"/><circle cx="320" cy="40" r="14" fill="#5ef2a8" opacity=".8"/>',
+ city:'<rect width="400" height="150" fill="#13284d"/><path d="M150 130 L200 40 L250 130Z" fill="#e9f0fa" opacity=".9"/><path d="M0 130 H400 V150 H0Z" fill="#0a1a33"/><g fill="#ffcf70"><rect x="40" y="110" width="6" height="8"/><rect x="70" y="105" width="6" height="8"/><rect x="320" y="108" width="6" height="8"/></g>',
+ aur:'<rect width="400" height="150" fill="#06102a"/><path d="M0 60 C100 10 200 110 400 40 L400 100 C250 140 120 60 0 120Z" fill="#5ef2a8" opacity=".45"/><path d="M0 130 H400 V150 H0Z" fill="#081329"/>',
+ exc:'<rect width="400" height="150" fill="#d9ecff"/><path d="M0 110 L90 50 L150 90 L230 30 L320 90 L400 60 V150 H0Z" fill="#8fb6e6"/><path d="M0 130 C120 115 260 125 400 118 V150 H0Z" fill="#fff"/>',
+ food:'<rect width="400" height="150" fill="#3a2410"/><circle cx="200" cy="80" r="46" fill="#ffcf70" opacity=".85"/><circle cx="200" cy="80" r="30" fill="#f6e2b6"/>'
+};
+function placeImg(p){
+ const src = aux.thumbs && aux.thumbs[p.id];
+ if(src) return '<div class="pimg"><img src="' + esc(src) + '" alt="' + esc(p.n) + '" loading="lazy" onerror="this.parentNode.innerHTML=\'\'"><span class="cr">Wikipedia</span></div>';
+ return '<div class="pimg"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + ART[p.c] + '</svg></div>';
+}
+
+const TIPS = [
+ {ico:'🌌', t:'Auroras', items:[
+  'En Tromsø manda el cielo, no el Kp: con nubes no se ve nada aunque la actividad sea alta. Por eso los tours manejan hasta 2–3 horas buscando cielo despejado, incluso hasta Finlandia.',
+  'A simple vista suelen verse blanquecinas o verde pálido; el celular saca mucho más color. Cuando están fuertes, se mueven y se ven verdes sin dudas.',
+  'Vienen en picos de 10 a 20 minutos. Paciencia: quedate afuera, abrigado, al menos una hora.',
+  'El sábado no hay tour: queda como noche de reserva. Desde la ciudad, los lugares clásicos son Telegrafbukta y Prestvannet. Si caminás por la ruta, llevá algo reflectivo.',
+  'Apps que usan los locales: My Aurora Forecast, Aurora.live y el mapa de nubes de yr.no.'
+ ]},
+ {ico:'🧤', t:'Frío y ropa', items:[
+  'Tres capas: térmica pegada al cuerpo (lana merino), polar o lana en el medio, y campera que corte el viento afuera. Nada de jeans ni algodón.',
+  'Pies y manos son lo que más sufre en las noches de auroras, quietos 4–6 horas. Medias de lana gruesas, botas un número más grande y mitones sobre guantes finos.',
+  'Crampones para calzado (broddar): todos los blogs y foros coinciden en que son imprescindibles. Se compran baratos en Tromsø.',
+  'Preguntá a los tours si prestan traje térmico y botas: muchos lo incluyen, y entonces alcanza con llevar menos ropa en el bolso de mano.'
+ ]},
+ {ico:'🗓️', t:'Reservas y tiempos', items:[
+  'Hay solo ~5 h 40 de luz (de 9:05 a 14:50 aprox.). Lo que sea afuera y con vista, hacelo al mediodía.',
+  'Trineo de perros y tours de renos se agotan semanas antes en temporada alta. Si el grupo quiere uno el sábado 6, reservenlo ya.',
+  'Si una salida de auroras sale mal por el clima, la cancelación gratis de Hello Tromsø (hasta más de 1 día antes) da margen para cambiarla de noche.',
+  'Con la Semana Sami, el sábado hay mercado de invierno en Stortorget y lanzamiento de lazo; es gratis y está en pleno centro.'
+ ]},
+ {ico:'🚶', t:'Moverse', items:[
+  'El centro es chico y se recorre a pie. La catedral del Ártico queda cruzando el puente (~20 min, con mucho viento arriba).',
+  'Para el teleférico Fjellheisen hay un bus de enlace (shuttle) que, según su web, desde fines de noviembre viene incluido en el boleto.',
+  'El domingo a las 6:15 no confíes en el bus: pedí taxi la noche anterior. Entre cinco sale casi lo mismo que el bus.'
+ ]},
+ {ico:'🍽️', t:'Comer y plata', items:[
+  'Noruega es cara: una cerveza en un bar sale 120–150 NOK y un plato principal 300–500 NOK (E). Desayunar y picar del supermercado ayuda mucho.',
+  'Febrero es temporada de skrei (bacalao fresco del Ártico): si hay que darse un gusto, que sea ese.',
+  'Kanelbolle (rollo de canela) y chocolate caliente: el combo para recuperarse después de una noche de auroras.',
+  'Todo se paga con tarjeta, incluso montos chicos. El agua de la canilla es excelente.'
+ ]},
+ {ico:'📷', t:'Fotos', items:[
+  'Celular: modo noche o manual, 3–10 s, ISO 800–3200, enfoque en infinito, sin flash. Con trípode o apoyado.',
+  'Los guías de los dos tours sacan fotos profesionales del grupo con auroras: no hace falta llevar cámara grande.',
+  'Linterna con luz roja y nada de pantallas brillantes cerca de los que están fotografiando.'
+ ]}
+];
+function renderConsejos(){
+ const el = document.getElementById('tab-consejos');
+ el.innerHTML = '<h2>Consejos</h2><p class="lede">Lo que repiten guías locales, blogs y foros de viajeros, resumido para un viaje corto.</p><div class="tipgrid">'
+  + TIPS.map(g => '<div class="card tipc" style="margin:0"><div class="ico" aria-hidden="true">' + g.ico + '</div><h3 style="margin-top:6px">' + esc(g.t) + '</h3><ul>' + g.items.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul></div>').join('')
+  + '</div><p class="note" style="margin-top:12px">Fuentes: Visit Tromsø, visitnorway.com, Museo de Tromsø (programa de la Semana Sami), Fjellheisen, Life in Norway y foros de Fodor\'s, entre otros, consultados en diciembre de 2026.</p>'
+  + commentsHtml('consejos');
+}
+
+const FRASES = [
+ {g:'Lo básico', items:[
+  ['Hei','jai','Hola'],['Takk / Tusen takk','tak / túsen tak','Gracias / Mil gracias'],['Ha det!','já de','¡Chau!'],['Unnskyld','ún-shyl','Perdón / disculpe'],['Ja / Nei','ia / nai','Sí / No'],['Snakker du engelsk?','snáker du éngelsk','¿Hablás inglés? (casi todos lo hablan muy bien)']
+ ]},
+ {g:'En el bar y comiendo', items:[
+  ['En øl, takk','en öl, tak','Una cerveza, por favor'],['Skål!','skol','¡Salud!'],['Regningen, takk','ráiningen, tak','La cuenta, por favor'],['Kan jeg betale med kort?','kan jai betále me kort','¿Puedo pagar con tarjeta?'],['Hvor mye koster det?','vur míe kóster de','¿Cuánto cuesta?']
+ ]},
+ {g:'Auroras y frío', items:[
+  ['Nordlys','núr-lys','Aurora boreal'],['Se, nordlyset!','se, núr-lyse','¡Mirá, la aurora!'],['Det er kaldt!','de er kalt','¡Qué frío!'],['Glatt','glat','Resbaloso (lo vas a ver en carteles)'],['Koselig','kú-she-li','Acogedor: la palabra favorita de los noruegos']
+ ]},
+ {g:'Carteles', items:[
+  ['Åpent / Stengt','óupent / steŋt','Abierto / Cerrado'],['Utgang / Inngang','útgaŋ / íngaŋ','Salida / Entrada'],['Flyplass','flý-plas','Aeropuerto'],['Hvor er toalettet?','vur er tualéte','¿Dónde está el baño?'],['Hjelp!','jelp','¡Ayuda!']
+ ]},
+ {g:'En sami del norte (para el 6 de febrero)', items:[
+  ['Bures!','búres','¡Hola!'],['Giitu','guíitu','Gracias'],['Lihkku álbmotbeivviin!','líhku álbmot-béivin','¡Feliz Día Nacional Sami!']
+ ]}
+];
+function renderFrases(){
+ const el = document.getElementById('tab-frases');
+ el.innerHTML = '<h2>Frases</h2><p class="lede">En Tromsø todo el mundo habla inglés, pero un "tusen takk" siempre suma. La pronunciación es aproximada, leída en castellano.</p><div class="tipgrid">'
+  + FRASES.map(g => '<div class="card" style="margin:0"><h3>' + esc(g.g) + '</h3>' + g.items.map(([n, p, e]) => '<div class="phr"><b>' + esc(n) + '</b><span class="es">' + esc(e) + '</span><span class="pr">' + esc(p) + '</span></div>').join('') + '</div>').join('')
+  + '</div>';
+}
+
+function renderAll(){
+ renderWho(); renderCount();
+ const openKeys = [...document.querySelectorAll('details.cm[open] form[data-comment]')].map(f => f.dataset.comment);
+ const focused = document.activeElement && document.activeElement.closest && document.activeElement.closest('form');
+ const draft = focused ? {key:focused.dataset.comment || focused.dataset.note || focused.dataset.gate, val:document.activeElement.value} : null;
+ renderHoy(); renderVuelos(); renderAuroras(); renderPlan(); renderLugares(); renderMapa(); renderConsejos(); renderFrases(); renderLlevar(); renderInfo();
+ openKeys.forEach(k => { const f = document.querySelector('form[data-comment="' + CSS.escape(k) + '"]'); if(f) f.closest('details').open = true; });
+ if(draft && draft.val){ const f = document.querySelector('#tab-' + curTab + ' form[data-comment="' + CSS.escape(draft.key) + '"], #tab-' + curTab + ' form[data-note="' + CSS.escape(draft.key) + '"]'); if(f){ const i = f.querySelector('input'); i.value = draft.val; i.focus(); } }
+ setSync(syncStatus);
+}
+
+/* ============================== EVENTOS ============================== */
+document.addEventListener('click', e => {
+ const t = e.target;
+ const meB = t.closest('[data-me]'); if(meB){ me = meB.dataset.me === me ? null : meB.dataset.me; lsSet(LS.me, me); renderAll(); if(me) toast('Hola, ' + me); return; }
+ const g = t.closest('[data-go]'); if(g){ go(g.dataset.go); return; }
+ const like = t.closest('[data-like]'); if(like){ if(!needMe()) return; const on = !((S.likes[like.dataset.like] || []).includes(me)); doOp({type:'like', place:like.dataset.like, who:me, on}); return; }
+ const pf = t.closest('[data-pf]'); if(pf){ placeFilter = pf.dataset.pf; renderLugares(); return; }
+ const om = t.closest('[data-onmap]'); if(om){ go('mapa'); initMap(om.dataset.onmap); return; }
+ const unc = t.closest('[data-uncomment]'); if(unc){ const [key, id] = unc.dataset.uncomment.split('|'); doOp({type:'uncomment', key, id}); return; }
+ const unn = t.closest('[data-unnote]'); if(unn){ doOp({type:'unnote', id:unn.dataset.unnote}); return; }
+ const ed = t.closest('[data-editday]'); if(ed){
+  if(!needMe()) return;
+  const k = ed.dataset.editday, box = document.querySelector('[data-daytext="' + k + '"]');
+  const cur = (S.days[k] && S.days[k].text) || DEFAULT_DAY[k];
+  box.innerHTML = '<form data-dayform="' + k + '"><textarea name="t" maxlength="1500" aria-label="Plan del día">' + esc(cur) + '</textarea><div class="btns"><button class="btn sm" type="submit">Guardar</button><button class="btn sm alt" type="button" data-cancel="1">Cancelar</button></div></form>';
+  ed.hidden = true; box.querySelector('textarea').focus(); return;
+ }
+ if(t.closest('[data-cancel]')){ renderPlan(); return; }
+});
+document.addEventListener('change', e => {
+ const c = e.target.closest('[data-check]'); if(c){ if(!needMe()){ c.checked = false; return; } doOp({type:'check', id:c.dataset.check, who:me, on:c.checked}); }
+});
+document.addEventListener('submit', e => {
+ const f = e.target; e.preventDefault();
+ const clear = () => { const i = f.querySelector('input'); if(i){ i.value = ''; i.blur(); } };
+ if(f.dataset.comment){ if(!needMe()) return; const v = f.t.value.trim(); if(!v) return; clear(); doOp({type:'comment', key:f.dataset.comment, c:{id:uid(), by:me, t:new Date().toISOString(), text:v}}); return; }
+ if(f.dataset.note){ if(!needMe()) return; const v = f.t.value.trim(); if(!v) return; clear(); doOp({type:'note', n:{id:uid(), by:me, t:new Date().toISOString(), text:v}}); return; }
+ if(f.dataset.gate){ if(!needMe()) return; const v = f.g.value.trim().toUpperCase(); clear(); doOp({type:'gate', leg:f.dataset.gate, val:v, by:me, t:new Date().toISOString()}); toast(v ? 'Puerta ' + v + ' guardada para todos' : 'Puerta borrada'); return; }
+ if(f.dataset.dayform){ const v = f.t.value.trim(); doOp({type:'day', date:f.dataset.dayform, text:v || DEFAULT_DAY[f.dataset.dayform], by:me, t:new Date().toISOString()}); return; }
+});
+document.getElementById('syncBtn').addEventListener('click', () => { pushSync(); refreshExternal(true); });
+document.getElementById('themeBtn').addEventListener('click', () => {
+ const cur = document.documentElement.getAttribute('data-theme'), nx = cur === 'dark' ? 'light' : 'dark';
+ document.documentElement.setAttribute('data-theme', nx); try{ localStorage.setItem(LS.theme, nx); }catch(e){}
+ if(map){ map.remove(); map = null; markers = {}; if(curTab === 'mapa') initMap(); }
+});
+
+/* ============================== ARRANQUE ============================== */
+async function refreshExternal(force){
+ const mode = tripMode();
+ const tasks = [loadWeather(), loadClouds(), loadAurora(), loadFx(), loadThumbs()];
+ const near = FLIGHTS.some(f => Math.abs(new Date(f.dep) - Date.now()) < 36*3600e3);
+ if(near || force) tasks.push(loadFlight());
+ await Promise.all(tasks);
+ renderAll();
+}
+function init(){
+ S = Object.assign(emptyState(), lsGet(LS.state, {}));
+ pending = lsGet(LS.pend, []);
+ pending.forEach(op => applyOp(S, op));
+ me = lsGet(LS.me, null); if(me && !PEOPLE.includes(me)) me = null;
+ aux = Object.assign(aux, lsGet(LS.aux, {}));
+ const h = location.hash.slice(1); if(TABS.some(t => t[0] === h)) curTab = h;
+ renderShell(); renderAll();
+ if(curTab === 'mapa') initMap();
+ pushSync(); refreshExternal(false);
+ setInterval(renderCount, 1000);
+ setInterval(() => { if(document.visibilityState === 'visible') pushSync(); }, 60000);
+ setInterval(() => { if(document.visibilityState === 'visible'){ const near = FLIGHTS.some(f => Math.abs(new Date(f.dep) - Date.now()) < 36*3600e3); if(near) loadFlight().then(renderAll); } }, 3*60000);
+ document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible'){ pushSync(); refreshExternal(false); } });
+ if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+}
+init();
+</script>
+</body>
+</html>
