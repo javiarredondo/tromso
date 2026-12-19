@@ -253,7 +253,7 @@ footer{color:var(--mut);font-size:12.5px;text-align:center;padding:24px 16px 40p
 /* ============================== DATOS FIJOS ============================== */
 const TZ = 'Europe/Oslo';
 const TOS = {lat:69.6492, lon:18.9553};
-const PEOPLE = ['Javi','Fer','Pipa','Andrés','Flor'];
+const PEOPLE = ['Javi','Fer','Pipa','Andy','Flor'];
 const DAYS = ['2027-02-04','2027-02-05','2027-02-06','2027-02-07'];
 const DEPART = '2027-02-04T12:25:00+01:00';
 const TRIP_END = '2027-02-07T11:50:00+01:00';
@@ -980,7 +980,7 @@ function init(){
  S = Object.assign(emptyState(), lsGet(LS.state, {}));
  pending = lsGet(LS.pend, []);
  pending.forEach(op => applyOp(S, op));
- me = lsGet(LS.me, null); if(me && !PEOPLE.includes(me)) me = null;
+ me = lsGet(LS.me, null); if(me === 'Andrés'){ me = 'Andy'; lsSet(LS.me, me); } if(me && !PEOPLE.includes(me)) me = null;
  aux = Object.assign(aux, lsGet(LS.aux, {}));
  const h = location.hash.slice(1); if(TABS.some(t => t[0] === h)) curTab = h;
  renderShell(); renderAll();
